@@ -6,12 +6,16 @@ find_package(glfw3 3.3 REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(glm REQUIRED)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 add_executable(${PROJECT_NAME}
     src/main.cpp
+    src/math.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     glad/include
+    include
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE 
