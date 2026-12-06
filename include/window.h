@@ -1,0 +1,27 @@
+#include <GLFW/glfw3.h>
+#include <functional>
+#include <string>
+
+class Window{
+    GLFWwindow * handle = nullptr;
+    int width = 0;
+    int height = 0;
+    float aspectRatio = 1.0f;
+    std::function<void(float ratio)> updateAR;
+
+    static void error_callback(int error_code, const char* description);
+    static void window_close_callback(GLFWwindow * window);
+    static void window_resize_callback(GLFWwindow * window, int width, int height);
+
+public:
+    Window(int width, int height, const std::string title);
+    ~Window();
+    void setSize(int new_width, int new_height);
+    GLFWwindow* getHandle();
+    float getAspectRatio();
+    bool shouldClose() {return glfwWindowShouldClose(handle);}
+    void setUpdateARCallback(const std::function<void(float ratio)>& func) {updateAR = func;}
+    float getTime();
+    void pollEvents();
+};
+

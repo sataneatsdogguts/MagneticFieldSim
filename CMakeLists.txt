@@ -11,6 +11,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(${PROJECT_NAME}
     src/main.cpp
     src/math.cpp
+    src/window.cpp
+    glad/src/glad.c
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE

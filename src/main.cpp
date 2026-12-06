@@ -5,6 +5,7 @@
 #include <iostream>
 
 #include "math.h"
+#include "window.h"
 
 namespace Consts {
     constexpr double ELECTRON_CHARGE = 1.602e-19;
@@ -21,6 +22,8 @@ struct Particle{
 
 int main() {
     std::cout << "hello world!" << '\n';
+
+    Window window(960, 1200, "title");
 
     Particle p {
         Consts::ELECTRON_CHARGE, 
@@ -44,6 +47,11 @@ int main() {
         for (int j = 0; j < 3; j++) {
             std::cout << res [i][j] << '\n';
         }
+    }
+
+    while (!window.shouldClose()){
+        glfwSwapBuffers(window.getHandle());
+        window.pollEvents();
     }
 
     return 0;
