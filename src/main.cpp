@@ -3,9 +3,11 @@
 #include <glm/trigonometric.hpp>
 #include <glm/mat2x3.hpp>
 #include <iostream>
-
+#include <glad/glad.h>
 #include "math.h"
 #include "window.h"
+
+#include "shaders.h"
 
 struct Particle{
     double charge;
@@ -15,10 +17,51 @@ struct Particle{
     double w;
 };
 
+float points[]{
+    1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f,
+    0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f,
+    0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f
+};
+
+GLuint vao=0, vbo=0;
+
 int main() {
+    
     std::cout << "hello world!" << '\n';
 
     Window window(960, 1200, "title");
+    glGenVertexArrays(1, &vao);
+    glBindVertexArray(vao);
+    glGenBuffers(1, &vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(points), points,   GL_STATIC_DRAW);
+
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3*sizeof(float), NULL);
+
+    GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+    GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(vs, 1, &shader_v, nullptr);
+    glShaderSource(fs, 1, &shader_f, nullptr);
+    glCompileShader(vs);
+    glCompileShader(fs);
+
+
+    GLint success;
+    GLchar infoLog[1024];
+
+    glGetShaderiv(fs, GL_COMPILE_STATUS, &success);
+        if (!success) {
+            glGetShaderInfoLog(vs, 1024, NULL, infoLog);
+            std::cout << "ОШИБКА КОМПИЛЯЦИИ ШЕЙДЕРА:\n" << infoLog << std::endl;
+    }
+
+    GLuint program = glCreateProgram();
+    glAttachShader(program, vs);
+    glAttachShader(program, fs);
+    glLinkProgram(program);
+    glUseProgram(program);
+    // glBindVertexArray(0);
 
     Particle p {
         Consts::ELECTRON_CHARGE, 
@@ -45,6 +88,8 @@ int main() {
     }
 
     while (!window.shouldClose()){
+    glLineWidth(3); 
+    glDrawArrays(GL_LINES, 0, 4);
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();
     }
