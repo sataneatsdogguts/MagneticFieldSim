@@ -7,11 +7,6 @@
 #include "math.h"
 #include "window.h"
 
-namespace Consts {
-    constexpr double ELECTRON_CHARGE = 1.602e-19;
-    constexpr double PROTON_MASS = 1.673e-27;
-    constexpr double MAGNETIC_VECTOR = 1.0e-3;
-}
 struct Particle{
     double charge;
     double mass;

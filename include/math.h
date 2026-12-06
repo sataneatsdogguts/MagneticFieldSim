@@ -3,6 +3,11 @@
 #include <glm/mat2x3.hpp>
 #include <glm/trigonometric.hpp>
 
+namespace Consts {
+    constexpr double ELECTRON_CHARGE = 1.602e-19;
+    constexpr double PROTON_MASS = 1.673e-27;
+    constexpr double MAGNETIC_VECTOR = 1.0e-3;
+}
 
 glm::vec3 getVelocityAnalytical(double time, glm::vec3 startVelocity, double w);
 glm::vec3 getCoordAnalytical(double time, glm::vec3 startVelocity, glm::vec3 startCoord, double w);
