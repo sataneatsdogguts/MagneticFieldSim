@@ -19,8 +19,9 @@ class Program{
 const char* const shader_v = R"(
 #version 410 core
 layout (location = 0) in vec3 vp;
+layout (location = 1) in vec3 col;
 
-out vec3 coord;
+out vec3 fragCol;
 
 uniform float aspectRatio;
 uniform mat4 view;
@@ -28,13 +29,14 @@ uniform mat4 projection;
 
 void main() {
     gl_Position = projection*view*vec4(vp, 1.0 );
+    fragCol = col;
 })";
 
 const char* const shader_f = R"(
 #version 410 core
-
-out vec4 frag_colour;
+in vec3 fragCol;
+out vec4 frag_color;
 uniform float color;
 void main() {
-  frag_colour = vec4( 0.2, 0.1, 0.4, 1.0 );
+  frag_color = vec4(fragCol, 1.0);
 })";

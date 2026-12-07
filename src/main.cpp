@@ -18,9 +18,12 @@ struct Particle{
 };
 
 float points[]{
-    1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f,
-    0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f,
-    0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f
+    1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 
+    -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+    0.0f, 1.0f, 0.0f,  0.0f, 1.0f, 0.0f,
+    0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
+    0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 
+    0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f,
 };
 
 GLuint vao=0, vbo=0;
@@ -36,11 +39,13 @@ int main() {
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, sizeof(points), points,   GL_STATIC_DRAW);
 
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3*sizeof(float), NULL);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
+    glEnableVertexAttribArray(1);
 
     // glBindVertexArray(0);
-    float pitch = 45, yay = 45;
+    float pitch = 25, yay = 45;
     Camera camera(pitch, yay, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
     Program program;
     program.use();
