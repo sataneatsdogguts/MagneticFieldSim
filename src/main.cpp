@@ -19,19 +19,20 @@ struct Particle{
     double w;
 };
 
+float len = 1.0f;
 float points[]{
-    1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 
-    -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-    0.0f, 1.0f, 0.0f,  0.0f, 1.0f, 0.0f,
-    0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
-    0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 
-    0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f,
+    len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 
+    -len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+    0.0f, len, 0.0f,  0.0f, 1.0f, 0.0f,
+    0.0f, -len, 0.0f, 0.0f, 1.0f, 0.0f,
+    0.0f, 0.0f, len, 0.0f, 0.0f, 1.0f, 
+    0.0f, 0.0f, -len, 0.0f, 0.0f, 1.0f,
 };
 
 GLuint vao=0, vbo=0;
 
 Window window(960, 1200, "title");
-float pitch = 25, yay = 45;
+float pitch = 15, yay = 45;
 Camera camera(pitch, yay, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 glm::mat4 projection = camera.getProjection();
 void setProjection(float AspectRatio){
@@ -55,7 +56,7 @@ int main() {
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
     glEnableVertexAttribArray(1);
 
     // glBindVertexArray(0);
