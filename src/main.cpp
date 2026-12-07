@@ -6,8 +6,8 @@
 #include <glad/glad.h>
 #include "math.h"
 #include "window.h"
-
 #include "shaders.h"
+#include "camera.h"
 
 struct Particle{
     double charge;
@@ -40,7 +40,8 @@ int main() {
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3*sizeof(float), NULL);
 
     // glBindVertexArray(0);
-
+    float pitch = 0, yay = 0;
+    Camera camera(pitch, yay, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
     Program program;
     program.use();
     Particle p {

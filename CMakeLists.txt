@@ -13,6 +13,7 @@ add_executable(${PROJECT_NAME}
     src/math.cpp
     src/window.cpp
     src/shaders.cpp    
+    src/camera.cpp
     glad/src/glad.c
 )
 # target_compile_options(${PROJECT_NAME} PRIVATE
