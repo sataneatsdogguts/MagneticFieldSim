@@ -1,4 +1,5 @@
 #include <glm/ext/matrix_float2x3.hpp>
+#include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/trigonometric.hpp>
 #include <glm/mat2x3.hpp>
@@ -8,6 +9,7 @@
 #include "window.h"
 #include "shaders.h"
 #include "camera.h"
+
 
 struct Particle{
     double charge;
@@ -28,11 +30,23 @@ float points[]{
 
 GLuint vao=0, vbo=0;
 
+Window window(960, 1200, "title");
+float pitch = 25, yay = 45;
+Camera camera(pitch, yay, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
+glm::mat4 projection = camera.getProjection();
+void setProjection(float AspectRatio){
+    camera.updateProjection(AspectRatio);
+    projection = camera.getProjection();
+};
+
+
+    // window.setUpdateARCallback(const std::function<void (float)> &func);
+
 int main() {
-    
+    window.setUpdateARCallback(setProjection);
     std::cout << "hello world!" << '\n';
 
-    Window window(960, 1200, "title");
+
     glGenVertexArrays(1, &vao);
     glBindVertexArray(vao);
     glGenBuffers(1, &vbo);
@@ -45,8 +59,6 @@ int main() {
     glEnableVertexAttribArray(1);
 
     // glBindVertexArray(0);
-    float pitch = 25, yay = 45;
-    Camera camera(pitch, yay, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
     Program program;
     program.use();
     Particle p {
@@ -75,7 +87,7 @@ int main() {
 
     while (!window.shouldClose()){
     
-        program.setUniform("projection", camera.getProjection());
+        program.setUniform("projection", projection);
         program.setUniform("view", camera.getViewMatrix());
 
     glLineWidth(3); 
