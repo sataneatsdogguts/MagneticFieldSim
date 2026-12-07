@@ -1,5 +1,6 @@
 #include "shaders.h"
 #include <iostream>
+#include <glm/gtc/type_ptr.hpp>
 
 Program::Program(){
     vs = glCreateShader(GL_VERTEX_SHADER);
@@ -24,5 +25,21 @@ Program::Program(){
 };
 void Program::use(){
     glUseProgram(pr);
+}
+
+GLuint Program::getUniformLocation(const std::string &name){
+    auto it = uniforms.find(name);
+    if (it != uniforms.end()) return it->second;
+    GLuint location = glGetUniformLocation(pr, name.c_str());
+    uniforms[name] = location;
+    return location;
+}
+
+void Program::setUniform(const std::string &name, const float value){
+    glUniform1f(getUniformLocation(name), value);
+}
+
+void Program::setUniform(const std::string &name, const glm::mat4 &value){
+    glUniformMatrix4fv(getUniformLocation(name), 1, GL_FALSE, glm::value_ptr(value));
 }
 
