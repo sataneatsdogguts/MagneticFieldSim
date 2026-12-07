@@ -1,6 +1,15 @@
 #pragma once
+#include <glad/glad.h>
 
-const char* shader_v = R"(
+class Program{
+    GLuint vs, fs, pr;
+
+    public:
+    Program();
+    void use();
+};
+
+const char* const shader_v = R"(
 #version 410 core
 layout (location = 0) in vec3 vp;
 
@@ -14,7 +23,7 @@ void main() {
     gl_Position = vec4(vp, 1.0 );
 })";
 
-const char* shader_f = R"(
+const char* const shader_f = R"(
 #version 410 core
 
 out vec4 frag_colour;

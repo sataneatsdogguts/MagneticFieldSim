@@ -39,30 +39,10 @@ int main() {
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3*sizeof(float), NULL);
 
-    GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-    GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(vs, 1, &shader_v, nullptr);
-    glShaderSource(fs, 1, &shader_f, nullptr);
-    glCompileShader(vs);
-    glCompileShader(fs);
-
-
-    GLint success;
-    GLchar infoLog[1024];
-
-    glGetShaderiv(fs, GL_COMPILE_STATUS, &success);
-        if (!success) {
-            glGetShaderInfoLog(vs, 1024, NULL, infoLog);
-            std::cout << "ОШИБКА КОМПИЛЯЦИИ ШЕЙДЕРА:\n" << infoLog << std::endl;
-    }
-
-    GLuint program = glCreateProgram();
-    glAttachShader(program, vs);
-    glAttachShader(program, fs);
-    glLinkProgram(program);
-    glUseProgram(program);
     // glBindVertexArray(0);
 
+    Program program;
+    program.use();
     Particle p {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
