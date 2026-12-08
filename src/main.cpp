@@ -9,6 +9,7 @@
 #include "window.h"
 #include "shaders.h"
 #include "camera.h"
+#include "shapes.h"
 
 
 struct Particle{
@@ -19,17 +20,15 @@ struct Particle{
     double w;
 };
 
-float len = 1.0f;
-float points[]{
-    len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 
-    -len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-    0.0f, len, 0.0f,  0.0f, 1.0f, 0.0f,
-    0.0f, -len, 0.0f, 0.0f, 1.0f, 0.0f,
-    0.0f, 0.0f, len, 0.0f, 0.0f, 1.0f, 
-    0.0f, 0.0f, -len, 0.0f, 0.0f, 1.0f,
+float side = 1.0f;
+float vertices[]{
+    -side, side, 0.0f, 
+    side, side, 0.0f,
+    side, -side, 0.0f,
+    -side, -side, 0.0f,
 };
 
-GLuint vao=0, vbo=0;
+
 
 Window window(960, 1200, "title");
 float pitch = 15, yay = 45;
@@ -48,19 +47,10 @@ int main() {
     std::cout << "hello world!" << '\n';
 
 
-    glGenVertexArrays(1, &vao);
-    glBindVertexArray(vao);
-    glGenBuffers(1, &vbo);
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(points), points,   GL_STATIC_DRAW);
-
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
-    glEnableVertexAttribArray(1);
 
     // glBindVertexArray(0);
     Program program;
+    Axes3D axes(1.0f);
     program.use();
     Particle p {
         Consts::ELECTRON_CHARGE, 
@@ -90,9 +80,7 @@ int main() {
     
         program.setUniform("projection", projection);
         program.setUniform("view", camera.getViewMatrix());
-
-    glLineWidth(3); 
-    glDrawArrays(GL_LINES, 0, 6);
+        axes.Draw(3);
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();
     }
