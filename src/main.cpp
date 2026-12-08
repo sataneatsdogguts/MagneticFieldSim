@@ -1,6 +1,7 @@
 #include <glm/ext/matrix_float2x3.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/vector_float3.hpp>
+#include <glm/ext/vector_float4.hpp>
 #include <glm/trigonometric.hpp>
 #include <glm/mat2x3.hpp>
 #include <iostream>
@@ -38,6 +39,7 @@ int main() {
     Program rect_program(rect_shader_v, rect_shader_f);
     Axes3D axes(1.0f);
     Rect rect(0.5f, 1.0f, 0.0f, 0.0f);
+    glm::vec4 center(0.0f,0.0f,0.0f,1.0f);
     Particle p {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
@@ -61,17 +63,31 @@ int main() {
             std::cout << res [i][j] << '\n';
         }
     }
+    glEnable(GL_DEPTH_TEST);
 
+    float lastTimeValue = 0;
+    float height = 0;
     while (!window.shouldClose()){
+
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        float timeValue = window.getTime();
+        float dTime = timeValue - lastTimeValue;
+        lastTimeValue = timeValue;
+        height+=dTime;
+        // std::cout << height << '\n';
+        center.y += dTime;
     
+        rect_program.use();
+        rect_program.setUniform("projection", projection);
+        rect_program.setUniform("view", camera.getViewMatrix());
+        rect_program.setUniform("center", center);
+        rect_program.setUniform("side", 1.0f);
+        rect.Draw();
         axes_program.use();
         axes_program.setUniform("projection", projection);
         axes_program.setUniform("view", camera.getViewMatrix());
         axes.Draw(3);
-        rect_program.use();
-        rect_program.setUniform("projection", projection);
-        rect_program.setUniform("view", camera.getViewMatrix());
-        rect.Draw();
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();
     }

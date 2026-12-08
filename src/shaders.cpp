@@ -15,8 +15,11 @@ Program::Program(const char* const v_sh, const char* const f_sh){
 
     glGetShaderiv(fs, GL_COMPILE_STATUS, &success);
         if (!success) {
+            std::cout << "ОШИБКА КОМПИЛЯЦИИ ШЕЙДЕРА:\n" << '\n';
             glGetShaderInfoLog(vs, 1024, NULL, infoLog);
-            std::cout << "ОШИБКА КОМПИЛЯЦИИ ШЕЙДЕРА:\n" << infoLog << std::endl;
+            std::cout << infoLog << '\n';
+            glGetShaderInfoLog(fs, 1024, NULL, infoLog);
+            std::cout << infoLog << '\n';
     }
     pr = glCreateProgram();
     glAttachShader(pr, vs);
@@ -41,5 +44,8 @@ void Program::setUniform(const std::string &name, const float value){
 
 void Program::setUniform(const std::string &name, const glm::mat4 &value){
     glUniformMatrix4fv(getUniformLocation(name), 1, GL_FALSE, glm::value_ptr(value));
+}
+void Program::setUniform(const std::string &name, const glm::vec4 &value){
+    glUniform4fv(getUniformLocation(name), 1, glm::value_ptr(value));
 }
 
