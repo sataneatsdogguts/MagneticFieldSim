@@ -53,7 +53,7 @@ void main(){
     fragCol = color;
     vec4 offset = vec4(coord.x*side/2.0, coord.y*side/2.0, 0,0);
     vec4 new_coord = view*center;
-    fragCenter = vec3(new_coord.x, new_coord.y, new_coord.z); 
+    fragCenter = new_coord.xyz; 
     new_coord = new_coord + offset;
     gl_Position = projection*(new_coord);
 })";
@@ -73,12 +73,12 @@ void main() {
     vec3 ray_direction = vec3(fragCoord.x, fragCoord.y, -1.0);
     vec3 M = - fragCenter;
     float a = dot(ray_direction, ray_direction);
-    float b = 2*dot(M, ray_direction);
+    float b = 2.0*dot(M, ray_direction);
     float c = dot(M, M) - radius*radius;
     
-    float D = b*b - 4*a*c;
+    float D = b*b - 4.0*a*c;
     if (D < 0) discard;
-    else frag_color = vec4(fragCol, 1.0);
+    frag_color = vec4(1.0, 0.0, 0.0, 1.0);
 })";
 
 const char* const shader_f = R"(

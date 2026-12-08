@@ -63,7 +63,6 @@ int main() {
             std::cout << res [i][j] << '\n';
         }
     }
-    glEnable(GL_DEPTH_TEST);
 
     float lastTimeValue = 0;
     float height = 0;
@@ -78,12 +77,14 @@ int main() {
         // std::cout << height << '\n';
         center.y += dTime;
     
+        glEnable(GL_DEPTH_TEST);
         rect_program.use();
         rect_program.setUniform("projection", projection);
         rect_program.setUniform("view", camera.getViewMatrix());
         rect_program.setUniform("center", center);
         rect_program.setUniform("side", 1.0f);
         rect.Draw();
+        glDisable(GL_DEPTH_TEST);
         axes_program.use();
         axes_program.setUniform("projection", projection);
         axes_program.setUniform("view", camera.getViewMatrix());
