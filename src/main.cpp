@@ -35,7 +35,7 @@ int main() {
     std::cout << "hello world!" << '\n';
 
     Program axes_program(shader_v, shader_f);
-    Program rect_program(rect_shader, shader_f);
+    Program rect_program(rect_shader_v, rect_shader_f);
     Axes3D axes(1.0f);
     Rect rect(0.5f, 1.0f, 0.0f, 0.0f);
     Particle p {
@@ -69,7 +69,8 @@ int main() {
         axes_program.setUniform("view", camera.getViewMatrix());
         axes.Draw(3);
         rect_program.use();
-        rect_program.setUniform("aspectRatio", window.getAspectRatio());
+        rect_program.setUniform("projection", projection);
+        rect_program.setUniform("view", camera.getViewMatrix());
         rect.Draw();
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();
