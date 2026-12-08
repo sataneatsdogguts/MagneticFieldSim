@@ -1,5 +1,6 @@
 #include "shapes.h"
 #include <cstddef>
+#include <cmath>
 
 Axes3D::Axes3D(float l){
     len = l;
@@ -58,5 +59,70 @@ Rect::Rect(float s, float r, float g, float b){
 void Rect::Draw(){
     glBindVertexArray(vao);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+    glBindVertexArray(0);
+};
+
+Sphere::Sphere(int s, int r, float radius){
+    sectors = s;
+    rings = r;
+    const float PI = 3.1415926535;  
+    angle_theta = PI/rings;
+    angle_phi = 2*PI/sectors;
+
+    int vertex_count = (rings+1)*(sectors+1)*3;
+    index_count = rings * sectors * 6;
+
+    float* vertices = new float[vertex_count];
+    unsigned int* indices = new unsigned int[index_count];
+
+    int vIdx = 0;
+    for (int i = 0; i <= rings; i++) {
+        float theta = i * angle_theta;
+        float y = radius * cos(theta);
+        float xy = radius * sin(theta);
+
+        for (int j = 0; j <= sectors; j++) {
+            float phi = j *angle_phi;
+            vertices[vIdx++] = xy * cos(phi);
+            vertices[vIdx++] = y;
+            vertices[vIdx++] = xy * sin(phi);
+        }
+    }
+
+    int iIdx = 0;
+    for (int i = 0; i < rings; i++) {
+        int k1 = i * (sectors + 1);
+        int k2 = k1 + sectors + 1;
+        for (int j = 0; j < sectors; j++, k1++, k2++) {
+           indices[iIdx++] = k1;
+           indices[iIdx++] = k2;
+           indices[iIdx++] = k1+1;
+           
+           indices[iIdx++] = k1 + 1;
+           indices[iIdx++] = k2;
+           indices[iIdx++] = k2 + 1;
+        }
+    }
+
+    glGenVertexArrays(1, &vao);
+    glGenBuffers(1, &vbo);
+    glGenBuffers(1, &ebo);
+    glBindVertexArray(vao);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, vertex_count*sizeof(float), vertices,   GL_STATIC_DRAW);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_count*sizeof(float), indices, GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3*sizeof(float), NULL);
+    glEnableVertexAttribArray(0);
+    // glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
+    // glEnableVertexAttribArray(1);
+    glBindVertexArray(0);
+    delete[] vertices;
+    delete[] indices;
+
+};
+void Sphere::Draw(){
+    glBindVertexArray(vao);
+    glDrawElements(GL_TRIANGLES,index_count, GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 };

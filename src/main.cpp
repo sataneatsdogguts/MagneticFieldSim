@@ -20,7 +20,6 @@ struct Particle{
     double w;
 };
 
-
 Window window(960, 1200, "title");
 float pitch = 15, yay = 45;
 Camera camera(pitch, yay, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
@@ -35,11 +34,14 @@ int main() {
     window.setUpdateARCallback(setProjection);
     std::cout << "hello world!" << '\n';
 
+glDisable(GL_CULL_FACE);
     Program axes_program(shader_v, shader_f);
-    Program rect_program(rect_shader_v, rect_shader_f);
+    // Program rect_program(rect_shader_v, rect_shader_f);
+    Program sphere_program(sphere_shader_v, rect_shader_f);
     Axes3D axes(1.0f);
-    Rect rect(0.5f, 1.0f, 0.0f, 0.0f);
-    glm::vec4 center(0.0f,0.0f,0.0f,1.0f);
+    Sphere sphere(32, 16, 0.5f);
+    // Rect rect(0.5f, 1.0f, 0.0f, 0.0f);
+    // glm::vec4 center(0.0f,0.0f,0.0f,1.0f);
     Particle p {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
@@ -75,20 +77,25 @@ int main() {
         lastTimeValue = timeValue;
         height+=dTime;
         // std::cout << height << '\n';
-        center.y += dTime;
+        // center.y += dTime;
     
-        glEnable(GL_DEPTH_TEST);
-        rect_program.use();
-        rect_program.setUniform("projection", projection);
-        rect_program.setUniform("view", camera.getViewMatrix());
-        rect_program.setUniform("center", center);
-        rect_program.setUniform("side", 1.0f);
-        rect.Draw();
+        // glEnable(GL_DEPTH_TEST);
+        // rect_program.use();
+        // rect_program.setUniform("projection", projection);
+        // rect_program.setUniform("view", camera.getViewMatrix());
+        // rect_program.setUniform("center", center);
+        // rect_program.setUniform("side", 1.0f);
+        // rect.Draw();
         glDisable(GL_DEPTH_TEST);
         axes_program.use();
         axes_program.setUniform("projection", projection);
         axes_program.setUniform("view", camera.getViewMatrix());
+
         axes.Draw(3);
+        sphere_program.use();
+        sphere_program.setUniform("projection", projection);
+        sphere_program.setUniform("view", camera.getViewMatrix());
+        sphere.Draw();
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();
     }

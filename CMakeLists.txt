@@ -17,11 +17,16 @@ add_executable(${PROJECT_NAME}
     src/shapes.cpp
     glad/src/glad.c
 )
-# target_compile_options(${PROJECT_NAME} PRIVATE
-#     -Wall
-#     -fsanitize=address
-#     -g
-# )
+target_compile_options(${PROJECT_NAME} PRIVATE
+    -Wall
+    -fsanitize=address
+    -g
+)
+target_link_options(${PROJECT_NAME} PRIVATE
+    -Wall
+    -fsanitize=address
+    -g
+)
 target_include_directories(${PROJECT_NAME} PRIVATE
     glad/include
     include

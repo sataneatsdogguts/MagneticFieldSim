@@ -22,15 +22,27 @@ const char* const shader_v = R"(
 layout (location = 0) in vec3 vp;
 layout (location = 1) in vec3 col;
 
-flat out vec3 fragCol;
+out vec3 fragCol;
 
-uniform float aspectRatio;
 uniform mat4 view;
 uniform mat4 projection;
 
 void main() {
     gl_Position = projection*view*vec4(vp, 1.0 );
     fragCol = col;
+})";
+const char* const sphere_shader_v = R"(
+#version 410 core
+layout (location = 0) in vec3 vp;
+
+out vec3 fragCol;
+
+uniform mat4 view;
+uniform mat4 projection;
+
+void main() {
+    gl_Position = projection*view*vec4(vp, 1.0 );
+    fragCol = vec3(1.0, 0.0, 0.0);
 })";
 
 const char* const rect_shader_v = R"(
