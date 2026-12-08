@@ -11,7 +11,6 @@
 #include "camera.h"
 #include "shapes.h"
 
-
 struct Particle{
     double charge;
     double mass;
@@ -19,15 +18,6 @@ struct Particle{
     glm::vec3 start_velocity;
     double w;
 };
-
-float side = 1.0f;
-float vertices[]{
-    -side, side, 0.0f, 
-    side, side, 0.0f,
-    side, -side, 0.0f,
-    -side, -side, 0.0f,
-};
-
 
 
 Window window(960, 1200, "title");
@@ -40,18 +30,14 @@ void setProjection(float AspectRatio){
 };
 
 
-    // window.setUpdateARCallback(const std::function<void (float)> &func);
-
 int main() {
     window.setUpdateARCallback(setProjection);
     std::cout << "hello world!" << '\n';
 
-
-
-    // glBindVertexArray(0);
-    Program program;
+    Program axes_program(shader_v, shader_f);
+    Program rect_program(rect_shader, shader_f);
     Axes3D axes(1.0f);
-    program.use();
+    Rect rect(0.5f, 1.0f, 0.0f, 0.0f);
     Particle p {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
@@ -78,9 +64,13 @@ int main() {
 
     while (!window.shouldClose()){
     
-        program.setUniform("projection", projection);
-        program.setUniform("view", camera.getViewMatrix());
+        axes_program.use();
+        axes_program.setUniform("projection", projection);
+        axes_program.setUniform("view", camera.getViewMatrix());
         axes.Draw(3);
+        rect_program.use();
+        rect_program.setUniform("aspectRatio", window.getAspectRatio());
+        rect.Draw();
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();
     }

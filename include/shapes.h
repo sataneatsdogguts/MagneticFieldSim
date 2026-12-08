@@ -2,10 +2,18 @@
 #include <glad/glad.h>
 
 class Axes3D{
-    float len = 1.0f;
-    GLuint vao=0, vbo=0;
+    float len;
+    GLuint vao, vbo;
     public:
     Axes3D(float l);
     void Draw(int width);
 };
 
+class Rect{
+    float side;
+    GLuint vao, vbo, ebo;
+
+    public:
+    Rect(float s, float r, float g, float b);
+    void Draw();
+};

@@ -2,11 +2,11 @@
 #include <iostream>
 #include <glm/gtc/type_ptr.hpp>
 
-Program::Program(){
+Program::Program(const char* const v_sh, const char* const f_sh){
     vs = glCreateShader(GL_VERTEX_SHADER);
     fs = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(vs, 1, &shader_v, nullptr);
-    glShaderSource(fs, 1, &shader_f, nullptr);
+    glShaderSource(vs, 1, &v_sh, nullptr);
+    glShaderSource(fs, 1, &f_sh, nullptr);
     glCompileShader(vs);
     glCompileShader(fs);
 
