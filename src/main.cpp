@@ -3,6 +3,7 @@
 #include <glm/ext/vector_float3.hpp>
 #include <glm/ext/vector_float4.hpp>
 #include <glm/trigonometric.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include <glm/mat2x3.hpp>
 #include <iostream>
 #include <glad/glad.h>
@@ -34,14 +35,10 @@ int main() {
     window.setUpdateARCallback(setProjection);
     std::cout << "hello world!" << '\n';
 
-glDisable(GL_CULL_FACE);
     Program axes_program(shader_v, shader_f);
-    // Program rect_program(rect_shader_v, rect_shader_f);
     Program sphere_program(sphere_shader_v, rect_shader_f);
     Axes3D axes(1.0f);
-    Sphere sphere(32, 16, 0.5f);
-    // Rect rect(0.5f, 1.0f, 0.0f, 0.0f);
-    // glm::vec4 center(0.0f,0.0f,0.0f,1.0f);
+    Sphere sphere(32, 16, 0.05f);
     Particle p {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
@@ -49,6 +46,8 @@ glDisable(GL_CULL_FACE);
         glm::vec3(100000.0f, 0.0f, 50000.0f), 
         Consts::MAGNETIC_VECTOR*p.charge/p.mass
     };
+
+    float FPS = 60.0f;
     glm::vec3 velocity = getVelocityAnalytical(3e-7, p.start_velocity, p.w);
     glm::vec3 coord = getCoordAnalytical(3e-7, p.start_velocity, p.start_coord, p.w);
 
@@ -58,7 +57,8 @@ glDisable(GL_CULL_FACE);
     std::cout << '\n';
 
     glm::mat2x3 startState(p.start_coord, p.start_velocity);
-
+    glm::mat4 model = glm::mat4(1.0f);
+    
     glm::mat2x3 res = getState_RK4(startState, 10000, 0, 3e-7, p.w);
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 3; j++) {
@@ -68,25 +68,29 @@ glDisable(GL_CULL_FACE);
 
     float lastTimeValue = 0;
     float height = 0;
+    glm::mat2x3 current_state = startState;
+    float current_time = 0;
+    float dTime = 0;
     while (!window.shouldClose()){
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         float timeValue = window.getTime();
-        float dTime = timeValue - lastTimeValue;
+        dTime += timeValue - lastTimeValue;
         lastTimeValue = timeValue;
-        height+=dTime;
-        // std::cout << height << '\n';
-        // center.y += dTime;
-    
-        // glEnable(GL_DEPTH_TEST);
-        // rect_program.use();
-        // rect_program.setUniform("projection", projection);
-        // rect_program.setUniform("view", camera.getViewMatrix());
-        // rect_program.setUniform("center", center);
-        // rect_program.setUniform("side", 1.0f);
-        // rect.Draw();
-        glDisable(GL_DEPTH_TEST);
+        if (dTime > 1/FPS){
+            current_time += dTime;
+            dTime = 0;
+            current_state = getState_RK4(startState, 10000, 0, current_time, p.w);
+    for (int i = 0; i < 1; i++) {
+        for (int j = 0; j < 3; j++) {
+            std::cout << res [i][j] << '\n';
+        }
+        std::cout << '\n';
+    }
+        };
+        model = glm::translate(model, current_state[0]);  
+
         axes_program.use();
         axes_program.setUniform("projection", projection);
         axes_program.setUniform("view", camera.getViewMatrix());
@@ -95,6 +99,7 @@ glDisable(GL_CULL_FACE);
         sphere_program.use();
         sphere_program.setUniform("projection", projection);
         sphere_program.setUniform("view", camera.getViewMatrix());
+        sphere_program.setUniform("model", model);
         sphere.Draw();
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();

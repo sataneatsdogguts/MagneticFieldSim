@@ -39,9 +39,10 @@ out vec3 fragCol;
 
 uniform mat4 view;
 uniform mat4 projection;
+uniform mat4 model;
 
 void main() {
-    gl_Position = projection*view*vec4(vp, 1.0 );
+    gl_Position = projection*view*model*vec4(vp.x, vp.y, vp.z, 1.0 );
     fragCol = vec3(1.0, 0.0, 0.0);
 })";
 
