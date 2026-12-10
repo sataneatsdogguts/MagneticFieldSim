@@ -7,6 +7,7 @@ class Axes3D{
     GLuint vao, vbo;
     public:
     Axes3D(float l);
+    ~Axes3D();
     void Draw(int width);
 };
 
@@ -16,6 +17,7 @@ class Rect{
 
     public:
     Rect(float s, float r, float g, float b);
+    ~Rect();
     void Draw();
 };
 
@@ -29,6 +31,7 @@ class Sphere{
 
     public:
     Sphere(int s, int r, float radius);
+    ~Sphere();
     void Draw();
 };
 
@@ -37,5 +40,6 @@ class Trace{
 
     public:
     Trace(std::vector<float> *points, float r, float g, float b);
+    ~Trace();
     void Draw(int point_count, float size);
 };

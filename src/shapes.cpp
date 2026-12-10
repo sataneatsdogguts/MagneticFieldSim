@@ -1,6 +1,8 @@
 #include "shapes.h"
+#include "physics.h"
 #include <cstddef>
 #include <cmath>
+#include <vector>
 
 Axes3D::Axes3D(float l){
     len = l;
@@ -21,6 +23,7 @@ Axes3D::Axes3D(float l){
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
     glEnableVertexAttribArray(1);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
 }
 void Axes3D::Draw(int width){
@@ -28,6 +31,13 @@ void Axes3D::Draw(int width){
     glLineWidth(width); 
     glDrawArrays(GL_LINES, 0, 6);
     glBindVertexArray(0);
+}
+
+Axes3D::~Axes3D(){
+    glDeleteBuffers(1, &vao);
+    glDeleteBuffers(2, &vbo);
+    vao = 0;
+    vbo = 0;
 }
 
 Rect::Rect(float s, float r, float g, float b){
@@ -54,6 +64,8 @@ Rect::Rect(float s, float r, float g, float b){
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
     glEnableVertexAttribArray(1);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
 };
 void Rect::Draw(){
@@ -65,15 +77,14 @@ void Rect::Draw(){
 Sphere::Sphere(int s, int r, float radius){
     sectors = s;
     rings = r;
-    const float PI = 3.1415926535;  
-    angle_theta = PI/rings;
-    angle_phi = 2*PI/sectors;
+    angle_theta = Consts::PI/rings;
+    angle_phi = 2*Consts::PI/sectors;
 
     int vertex_count = (rings+1)*(sectors+1)*3;
     index_count = rings * sectors * 6;
 
-    float* vertices = new float[vertex_count];
-    unsigned int* indices = new unsigned int[index_count];
+    std::vector<float> vertices(vertex_count);
+    std::vector<unsigned int> indices(index_count);
 
     int vIdx = 0;
     for (int i = 0; i <= rings; i++) {
@@ -88,7 +99,6 @@ Sphere::Sphere(int s, int r, float radius){
             vertices[vIdx++] = xy * sin(phi);
         }
     }
-
     int iIdx = 0;
     for (int i = 0; i < rings; i++) {
         int k1 = i * (sectors + 1);
@@ -103,23 +113,20 @@ Sphere::Sphere(int s, int r, float radius){
            indices[iIdx++] = k2 + 1;
         }
     }
-
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
     glGenBuffers(1, &ebo);
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, vertex_count*sizeof(float), vertices,   GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, vertex_count*sizeof(float), vertices.data(),   GL_STATIC_DRAW);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_count*sizeof(float), indices, GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_count*sizeof(int), indices.data(), GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3*sizeof(float), NULL);
     glEnableVertexAttribArray(0);
     // glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
     // glEnableVertexAttribArray(1);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
-    delete[] vertices;
-    delete[] indices;
-
 };
 void Sphere::Draw(){
     glBindVertexArray(vao);
@@ -127,7 +134,14 @@ void Sphere::Draw(){
     glBindVertexArray(0);
 };
 
-
+Sphere::~Sphere(){
+    glDeleteBuffers(1, &vao);
+    glDeleteBuffers(1, &vbo);
+    glDeleteBuffers(1, &ebo);
+    vao = 0;
+    vbo = 0;
+    ebo = 0;
+}
 
 Trace::Trace(std::vector<float> *points, float r, float g, float b){
     std::vector<float> points_with_color(points->size()*2);
@@ -149,10 +163,18 @@ Trace::Trace(std::vector<float> *points, float r, float g, float b){
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
     glEnableVertexAttribArray(1);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
 }
 void Trace::Draw(int point_count, float size){
     glBindVertexArray(vao);
     glPointSize(size);
     glDrawArrays(GL_POINTS, 0, point_count);
+}
+
+Trace::~Trace(){
+    glDeleteBuffers(1, &vao);
+    glDeleteBuffers(1, &vbo);
+    vao = 0;
+    vbo = 0;
 }
