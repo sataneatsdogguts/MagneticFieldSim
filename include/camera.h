@@ -16,4 +16,5 @@ class Camera{
     glm::mat4 getProjection(){return projection;}
     void setPitch(float deltaTime);
     void setYaw(float deltaTime);
+    float getPitch(){return pitch;}
 };

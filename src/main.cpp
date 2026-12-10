@@ -27,8 +27,7 @@ struct Particle{
 
 //ОКНО И КАМЕРА
 Window window(960, 1200, "title");
-float pitch = 15, yay = 45;
-Camera camera(pitch, yay, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
+Camera camera(15, 45, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 glm::mat4 projection = camera.getProjection();
 void setProjection(float AspectRatio){
     camera.updateProjection(AspectRatio);
@@ -76,8 +75,17 @@ int main() {
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
-
+    
+        //проверка ввода
         if (window.isKeyPressed(Key::W)) camera.setPitch(dTime);
+        if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
+        if (window.isKeyPressed(Key::A)) camera.setYaw(dTime);
+        if (window.isKeyPressed(Key::D)) camera.setYaw(-dTime);
+        if (window.isKeyPressed(Key::esc)) break;
+
+        std::cout << camera.getPitch() << '\n';
+        // std::cout << yaw << '\n';
+
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         float timeValue = window.getTime();
         dTime = timeValue - lastTimeValue;

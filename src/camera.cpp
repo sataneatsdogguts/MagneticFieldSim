@@ -21,7 +21,8 @@ void Camera::updateProjection(float aspectRatio){
     projection = glm::perspective(glm::radians(45.0f), aspectRatio, 0.1f, 100.0f);
 };
 void Camera::setPitch(float deltaTime){
-    pitch += rotationSpeed*deltaTime;
+    float cur_pitch = pitch + rotationSpeed*deltaTime;
+    if (cur_pitch >= -90 && cur_pitch <= 90) pitch += rotationSpeed*deltaTime;
 }
 void Camera::setYaw(float deltaTime){
     yaw += rotationSpeed*deltaTime;

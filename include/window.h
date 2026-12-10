@@ -4,6 +4,10 @@
 
 enum class Key {
     W = GLFW_KEY_W,
+    S = GLFW_KEY_S,
+    A = GLFW_KEY_A,
+    esc = GLFW_KEY_ESCAPE,
+    D = GLFW_KEY_D,
 };
 
 class Window{
