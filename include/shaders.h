@@ -18,7 +18,7 @@ class Program{
 };
 
 const char* const shader_v = R"(
-#version 410 core
+#version 330 core
 layout (location = 0) in vec3 vp;
 layout (location = 1) in vec3 col;
 
@@ -32,7 +32,7 @@ void main() {
     fragCol = col;
 })";
 const char* const sphere_shader_v = R"(
-#version 410 core
+#version 330 core
 layout (location = 0) in vec3 vp;
 
 out vec3 fragCol;
@@ -47,7 +47,7 @@ void main() {
 })";
 
 const char* const rect_shader_v = R"(
-#version 410 core
+#version 330 core
 layout (location = 0) in vec3 coord;
 layout (location = 1) in vec3 color;
 
@@ -72,7 +72,7 @@ void main(){
 })";
 
 const char* const rect_shader_f = R"(
-#version 410 core
+#version 330 core
 in vec3 fragCol;
 in vec3 fragCoord;
 flat in vec3 fragCenter;
@@ -95,7 +95,7 @@ void main() {
 })";
 
 const char* const shader_f = R"(
-#version 410 core
+#version 330 core
 in vec3 fragCol;
 out vec4 frag_color;
 
