@@ -1,5 +1,6 @@
 #pragma once
 #include <glad/glad.h>
+#include <vector>
 
 class Axes3D{
     float len;
@@ -29,4 +30,12 @@ class Sphere{
     public:
     Sphere(int s, int r, float radius);
     void Draw();
+};
+
+class Trace{
+    GLuint vbo, vao;
+
+    public:
+    Trace(std::vector<float> *points, float r, float g, float b);
+    void Draw(int point_count);
 };

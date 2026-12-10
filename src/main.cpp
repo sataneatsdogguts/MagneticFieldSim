@@ -53,9 +53,6 @@ int main() {
         glm::mat2x3(p.start_coord, p.start_velocity),
     };
 
-    const float FPS = 60.0f;
-    const int spep_per_time = 200;
-
     float lastTimeValue = 0;
     float dTime = 0;
 
@@ -65,8 +62,17 @@ int main() {
     for (int i = 0; i < 100; ++i) {
         printState(states[i]);
     }
-    int i = 0;
     glm::mat4 model = glm::mat4(1.0f);
+    std::vector<float> *points = new std::vector<float>;
+    for (int i = 0; i < states.size(); i++) {
+        points->push_back(states[i][0][0]*Consts::SPACE_SCALE);
+        points->push_back(states[i][0][1]*Consts::SPACE_SCALE);
+        points->push_back(states[i][0][2]*Consts::SPACE_SCALE);
+    };
+    Trace trace(points, 1.0f, 1.0f, 1.0f);
+    delete points;
+    
+    int step_count = 0;
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
@@ -74,22 +80,22 @@ int main() {
         float timeValue = window.getTime();
         dTime += timeValue - lastTimeValue;
         lastTimeValue = timeValue;
-        // std::cout << dTime << '\n';
 
         axes_program.use();
         axes_program.setUniform("projection", projection);
         axes_program.setUniform("view", camera.getViewMatrix());
-
         axes.Draw(3);
+        trace.Draw(step_count);
+
         sphere_program.use();
         sphere_program.setUniform("projection", projection);
         sphere_program.setUniform("view", camera.getViewMatrix());
-        if (i != states.size()) {
-            model = glm::translate(glm::mat4(1.0f), states[i][0]*0.01f*dTime);
-            i++;
-        };
+        if (step_count != states.size()) {
+            model = glm::translate(glm::mat4(1.0f), states[step_count][0]*Consts::SPACE_SCALE*dTime);
+            step_count++;};
         sphere_program.setUniform("model", model);
         sphere.Draw();
+
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();
     }

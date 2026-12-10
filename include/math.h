@@ -11,7 +11,7 @@ namespace Consts {
     constexpr double MAGNETIC_VECTOR = 1.0e-3;
     constexpr double PI = 3.1415926535;
     constexpr float TIME_SCALE = 30.0f;//масштаб времени
-    constexpr float SPACE_SCALE = 4.0f; //масштаб пространства
+    constexpr float SPACE_SCALE = 0.05f; //масштаб пространства
 }
 
 

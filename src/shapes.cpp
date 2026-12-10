@@ -126,3 +126,33 @@ void Sphere::Draw(){
     glDrawElements(GL_TRIANGLES,index_count, GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 };
+
+
+
+Trace::Trace(std::vector<float> *points, float r, float g, float b){
+    std::vector<float> points_with_color(points->size()*2);
+    int idx = 0;
+    for (int i = 0; i < points->size(); i+=3) {
+        points_with_color[idx++] = (*points)[i];
+        points_with_color[idx++] = (*points)[i+1];
+        points_with_color[idx++] = (*points)[i+2];
+        points_with_color[idx++] = r;
+        points_with_color[idx++] = g;
+        points_with_color[idx++] = b;
+    }
+    glGenVertexArrays(1, &vao);
+    glGenBuffers(1, &vbo);
+    glBindVertexArray(vao);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, points->size()*2*sizeof(float), points_with_color.data(), GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
+    glEnableVertexAttribArray(1);
+    glBindVertexArray(0);
+}
+void Trace::Draw(int point_count){
+    glBindVertexArray(vao);
+    glPointSize(5.0f);
+    glDrawArrays(GL_POINTS, 0, point_count);
+}
