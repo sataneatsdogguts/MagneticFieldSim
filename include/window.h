@@ -2,6 +2,10 @@
 #include <functional>
 #include <string>
 
+enum class Key {
+    W = GLFW_KEY_W,
+};
+
 class Window{
     GLFWwindow * handle = nullptr;
     int width = 0;
@@ -16,12 +20,13 @@ class Window{
 public:
     Window(int width, int height, const std::string title);
     ~Window();
-    void setSize(int new_width, int new_height);
     GLFWwindow* getHandle();
     float getAspectRatio();
-    bool shouldClose() {return glfwWindowShouldClose(handle);}
-    void setUpdateARCallback(const std::function<void(float ratio)>& func) {updateAR = func;}
     float getTime();
+    bool shouldClose() {return glfwWindowShouldClose(handle);}
+    bool isKeyPressed(Key key) {return glfwGetKey(handle, static_cast<int>(key)) == GLFW_PRESS;}
+    void setUpdateARCallback(const std::function<void(float ratio)>& func) {updateAR = func;}
     void pollEvents();
+    void setSize(int new_width, int new_height);
 };
 

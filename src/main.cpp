@@ -43,12 +43,12 @@ int main() {
     Program axes_program(shader_v, shader_f);
     Program sphere_program(sphere_shader_v, shader_f);
     Axes3D axes(1.0f);
-    Sphere sphere(32, 16, 0.05f);
+    Sphere sphere(32, 16, 0.01f);
     Particle p {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
         glm::vec3(0,0,0), 
-        glm::vec3(100000.0f, 0.0f, 50000.0f), 
+        glm::vec3(100000.0f, 3000.0f, 50000.0f), 
         Consts::MAGNETIC_VECTOR*Consts::ELECTRON_CHARGE/Consts::PROTON_MASS,
         glm::mat2x3(p.start_coord, p.start_velocity),
     };
@@ -58,7 +58,7 @@ int main() {
 
     glEnable(GL_DEPTH_TEST);
 
-    std::vector<glm::mat2x3> states = getStates(200, 3, p.w, p.start_velocity, p.start_coord);
+    std::vector<glm::mat2x3> states = getStates(200, 6, p.w, p.start_velocity, p.start_coord);
     for (int i = 0; i < 100; ++i) {
         printState(states[i]);
     }
@@ -76,22 +76,24 @@ int main() {
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
+
+        if (window.isKeyPressed(Key::W)) camera.setPitch(dTime);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         float timeValue = window.getTime();
-        dTime += timeValue - lastTimeValue;
+        dTime = timeValue - lastTimeValue;
         lastTimeValue = timeValue;
 
         axes_program.use();
         axes_program.setUniform("projection", projection);
         axes_program.setUniform("view", camera.getViewMatrix());
         axes.Draw(3);
-        trace.Draw(step_count);
+        trace.Draw(step_count, 1.0f);
 
         sphere_program.use();
         sphere_program.setUniform("projection", projection);
         sphere_program.setUniform("view", camera.getViewMatrix());
         if (step_count != states.size()) {
-            model = glm::translate(glm::mat4(1.0f), states[step_count][0]*Consts::SPACE_SCALE*dTime);
+            model = glm::translate(glm::mat4(1.0f), states[step_count][0]*Consts::SPACE_SCALE);
             step_count++;};
         sphere_program.setUniform("model", model);
         sphere.Draw();
