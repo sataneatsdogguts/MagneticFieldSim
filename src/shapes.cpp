@@ -151,8 +151,8 @@ Trace::Trace(std::vector<float> *points, float r, float g, float b){
     glEnableVertexAttribArray(1);
     glBindVertexArray(0);
 }
-void Trace::Draw(int point_count){
+void Trace::Draw(int point_count, float size){
     glBindVertexArray(vao);
-    glPointSize(5.0f);
+    glPointSize(size);
     glDrawArrays(GL_POINTS, 0, point_count);
 }

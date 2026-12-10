@@ -37,5 +37,5 @@ class Trace{
 
     public:
     Trace(std::vector<float> *points, float r, float g, float b);
-    void Draw(int point_count);
+    void Draw(int point_count, float size);
 };
