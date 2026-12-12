@@ -3,16 +3,6 @@
 
 #include <glm/ext/matrix_transform.hpp>
 
-// class Renderer{
-//     Trace trace;
-//     Sphere sphere;
-//
-//     public:
-//     Renderer();
-// }
-    // Renderer(std::vector<glm::mat2x3> st, float scale,);
-    // int getSteps();    
-    // void Step();
 
 Trace genTrace(float scale, std::vector<glm::mat2x3> states){
     std::vector<float> *points = new std::vector<float>;
@@ -42,6 +32,10 @@ Renderer::Renderer(std::vector<glm::mat2x3> st, float scale, float width, float 
     trace = genTrace(scale, st);
     current_step = 0;
     steps_count = states.size()-1;
+}
+
+void Renderer::updateStep(){
+    if (current_step < steps_count) current_step++;
 }
 
 void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale){

@@ -19,5 +19,5 @@ class Renderer{
     public:
     Renderer(std::vector<glm::mat2x3> st, float scale, float width, float radius);
     void Step(glm::mat4 projection, glm::mat4 view, float scale);
-    void updateStep() {current_step++;}
+    void updateStep();
 };
