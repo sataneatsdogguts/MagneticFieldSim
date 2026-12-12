@@ -10,6 +10,7 @@ class Program{
     GLuint getUniformLocation(const std::string &name);
 
     public:
+    Program();
     Program(const char* const v_sh, const char* const f_sh);
     void setUniform(const std::string &name, const float value);
     void setUniform(const std::string &name, const glm::mat4 &value);
