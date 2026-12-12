@@ -12,8 +12,12 @@ class Camera{
     public:
     Camera(float p, float y, float d, float r, glm::vec3 t, float aspectRatio);
     glm::mat4 getViewMatrix();
-    void updateProjection(float aspectRatio);
     glm::mat4 getProjection(){return projection;}
+    glm::mat4 getProjectionXY(float size, float aspectRatio);
+    glm::mat4 getProjectionXZ(float size, float aspectRatio);
+    glm::mat4 getProjectionYZ(float size, float aspectRatio);
+    glm::mat4 getViewMatrixProj();
+    void updateProjection(float aspectRatio);
     void setPitch(float deltaTime);
     void setYaw(float deltaTime);
 };

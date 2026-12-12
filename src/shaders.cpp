@@ -10,22 +10,36 @@ Program::Program(const char* const v_sh, const char* const f_sh){
     glCompileShader(vs);
     glCompileShader(fs);
 
-    GLint success;
+    GLint success=0;
     GLchar infoLog[1024];
 
-    glGetShaderiv(fs, GL_COMPILE_STATUS, &success);
+        glGetShaderiv(vs, GL_COMPILE_STATUS, &success);
         if (!success) {
-            std::cout << "ОШИБКА КОМПИЛЯЦИИ ШЕЙДЕРА:\n" << '\n';
+            std::cerr << "ОШИБКА КОМПИЛЯЦИИ ШЕЙДЕРА:\n" << '\n';
             glGetShaderInfoLog(vs, 1024, NULL, infoLog);
-            std::cout << infoLog << '\n';
+            std::cerr << infoLog << '\n';
+        }
+        success = 0;
+        glGetShaderiv(fs, GL_COMPILE_STATUS, &success);
+        if (!success) {
+            std::cerr << "ОШИБКА КОМПИЛЯЦИИ ШЕЙДЕРА:\n" << '\n';
             glGetShaderInfoLog(fs, 1024, NULL, infoLog);
-            std::cout << infoLog << '\n';
-    }
+            std::cerr << infoLog << '\n';
+        }
+        success = 0;
     pr = glCreateProgram();
     glAttachShader(pr, vs);
     glAttachShader(pr, fs);
     glLinkProgram(pr);
+
+        glGetProgramiv(pr, GL_LINK_STATUS, &success);
+        if(!success){
+            std::cerr << "ОШИБКА ЛИНКОВКИ ПРОГРАММЫ:\n" << '\n';
+            glGetShaderInfoLog(fs, 1024, NULL, infoLog);
+            std::cerr << infoLog << '\n';
+        }
 };
+
 void Program::use(){
     glUseProgram(pr);
 }

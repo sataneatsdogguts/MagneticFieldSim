@@ -17,7 +17,7 @@ void Window::window_resize_callback(GLFWwindow * window, int width, int height){
         current_window->setSize(width, height);
 }
 
-Window::Window(int width, int height,  const std::string title){
+Window::Window(float width, float height,  const std::string title){
     glfwSetErrorCallback(error_callback);
     if (!glfwInit()) throw std::runtime_error("failed to initialize GLFW");
 

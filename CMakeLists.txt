@@ -10,18 +10,24 @@ find_package(glm REQUIRED)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
-    src/math.cpp
+    src/physics.cpp
     src/window.cpp
     src/shaders.cpp    
     src/camera.cpp
     src/shapes.cpp
+    src/renderer.cpp
     glad/src/glad.c
 )
-# target_compile_options(${PROJECT_NAME} PRIVATE
-#     -Wall
-#     -fsanitize=address
-#     -g
-# )
+target_compile_options(${PROJECT_NAME} PRIVATE
+    -Wall
+    -fsanitize=address
+    -g
+)
+target_link_options(${PROJECT_NAME} PRIVATE
+    -Wall
+    -fsanitize=address
+    -g
+)
 target_include_directories(${PROJECT_NAME} PRIVATE
     glad/include
     include
