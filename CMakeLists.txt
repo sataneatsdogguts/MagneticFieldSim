@@ -10,11 +10,12 @@ find_package(glm REQUIRED)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
-    src/math.cpp
+    src/physics.cpp
     src/window.cpp
     src/shaders.cpp    
     src/camera.cpp
     src/shapes.cpp
+    src/renderer.cpp
     glad/src/glad.c
 )
 target_compile_options(${PROJECT_NAME} PRIVATE
