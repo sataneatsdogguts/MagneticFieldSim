@@ -9,13 +9,16 @@ enum class Key {
     esc = GLFW_KEY_ESCAPE,
     space = GLFW_KEY_SPACE,
     D = GLFW_KEY_D,
+    X = GLFW_KEY_X,
+    Y = GLFW_KEY_Y,
+    Z = GLFW_KEY_Z,
 };
 
 class Window{
-    GLFWwindow * handle = nullptr;
-    int width = 0;
-    int height = 0;
-    float aspectRatio = 1.0f;
+    GLFWwindow * handle;
+    float width;
+    float height;
+    float aspectRatio;
     std::function<void(float ratio)> updateAR;
 
     static void error_callback(int error_code, const char* description);
@@ -23,7 +26,7 @@ class Window{
     static void window_resize_callback(GLFWwindow * window, int width, int height);
 
 public:
-    Window(int width, int height, const std::string title);
+    Window(float width, float height, const std::string title);
     ~Window();
     GLFWwindow* getHandle();
     float getAspectRatio();
@@ -33,5 +36,7 @@ public:
     void setUpdateARCallback(const std::function<void(float ratio)>& func) {updateAR = func;}
     void pollEvents();
     void setSize(int new_width, int new_height);
+    float getWidth(){return width;}
+    float getHeight(){return height;}
 };
 

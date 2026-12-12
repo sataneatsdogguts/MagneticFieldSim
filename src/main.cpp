@@ -1,12 +1,10 @@
-#include <glm/ext/matrix_clip_space.hpp>
 #include <glm/ext/matrix_float2x3.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/ext/vector_float3.hpp>
-#include <glm/ext/vector_float4.hpp>
-#include <glm/trigonometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/mat2x3.hpp>
+#include <glm/trigonometric.hpp>
 #include <iostream>
 #include <glad/glad.h>
 #include <vector>
@@ -14,9 +12,7 @@
 #include "physics.h"
 #include "renderer.h"
 #include "window.h"
-#include "shaders.h"
 #include "camera.h"
-#include "shapes.h"
 
 struct Particle{
     double charge;
@@ -26,10 +22,10 @@ struct Particle{
     double w;
     glm::mat2x3 state;
 };
-
+float distance = 3.0f;
 //ОКНО И КАМЕРА
 Window window(960, 1200, "title");
-Camera camera(15, 45, 3, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
+Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 glm::mat4 projection = camera.getProjection();
 void setProjection(float AspectRatio){
     camera.updateProjection(AspectRatio);
@@ -55,14 +51,16 @@ int main() {
 
     glEnable(GL_DEPTH_TEST);
 
-    std::vector<glm::mat2x3> states = getStates(200, 2, p.w, p.start_velocity, p.start_coord);
+    std::vector<glm::mat2x3> states = getStates(200, 10, p.w, p.start_velocity, p.start_coord);
     glm::mat4 model = glm::mat4(1.0f);
     
-    // glm::mat4 ortho = glm::ortho(-1.2f, 1.2f, 0.0f, 200.0f, -1.0f, 1.0f);
-    // glm::mat4 view = glm::mat4(1.0f);
-    glm::mat4 view = camera.getViewMatrix();
     Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.01f);
     bool isRunning = 0;
+    bool isProjXY = 0;
+
+
+    glm::mat4 view;
+    glm::mat4 projection;
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
@@ -73,15 +71,24 @@ int main() {
         if (window.isKeyPressed(Key::A)) camera.setYaw(dTime);
         if (window.isKeyPressed(Key::D)) camera.setYaw(-dTime);
         if (window.isKeyPressed(Key::space)) isRunning = !isRunning;
+        if (window.isKeyPressed(Key::Z)) isProjXY = !isProjXY;
         if (window.isKeyPressed(Key::esc)) break;
-
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         float timeValue = window.getTime();
         dTime = timeValue - lastTimeValue;
         lastTimeValue = timeValue;
+        
+        if (isProjXY){
+            view = camera.getViewMatrixProj();
+            projection = camera.getProjectionXY(1.0f, window.getAspectRatio());
+        }
+        else {
+            view = camera.getViewMatrix();
+            projection = camera.getProjection();
+        }
 
-        renderer.Step(camera.getProjection(), camera.getViewMatrix(), Consts::SPACE_SCALE);
+        renderer.Step(projection, view, Consts::SPACE_SCALE);
         if (isRunning) renderer.updateStep();
 
         glfwSwapBuffers(window.getHandle());
