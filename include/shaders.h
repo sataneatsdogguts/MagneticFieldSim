@@ -44,7 +44,7 @@ uniform mat4 model;
 
 void main() {
     gl_Position = projection*view*model*vec4(vp.x, vp.y, vp.z, 1.0 );
-    fragCol = vec3(1.0, 0.0, 0.0);
+    fragCol = vec3(0.9686, 0.6745, 0.196);
 })";
 
 const char* const rect_shader_v = R"(
