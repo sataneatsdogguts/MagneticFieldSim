@@ -7,6 +7,7 @@
 Axes3D::Axes3D(float l){
     len = l;
     float points[]{
+        //coords       //color
         len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 
         -len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
         0.0f, len, 0.0f,  0.0f, 1.0f, 0.0f,
