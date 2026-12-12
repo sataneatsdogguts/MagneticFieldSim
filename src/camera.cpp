@@ -1,4 +1,5 @@
 #include "camera.h"
+#include <glm/ext/matrix_float4x4.hpp>
 #include <glm/trigonometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -35,7 +36,27 @@ glm::mat4 Camera::getViewMatrixProj(){
 }
  
 glm::mat4 Camera::getProjectionXY(float size, float aspectRatio){
-    return glm::ortho(-size * aspectRatio, size * aspectRatio, -size, size, -10.0f, 10.0f);
+    return glm::mat4(
+            1.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 1.0f*aspectRatio, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 1.0f
+            );
 }
-glm::mat4 Camera::getProjectionXZ(float size, float aspectRatio){}
-glm::mat4 Camera::getProjectionYZ(float size, float aspectRatio){}
+glm::mat4 Camera::getProjectionXZ(float size, float aspectRatio){
+    return glm::mat4(
+            1.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 1.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 1.0f
+            );
+}
+glm::mat4 Camera::getProjectionYZ(float size, float aspectRatio){
+    return glm::mat4(
+            0.0f, 0.0f, 1.0f, 0.0f,
+            0.0f, 1.0f*aspectRatio, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 1.0f
+            );
+}
+
