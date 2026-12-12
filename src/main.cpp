@@ -54,7 +54,7 @@ int main() {
     std::vector<glm::mat2x3> states = getStates(200, 10, p.w, p.start_velocity, p.start_coord);
     glm::mat4 model = glm::mat4(1.0f);
     
-    Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.01f);
+    Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.03f);
     bool isRunning = 0;
     bool isProjXY = 0;
 
