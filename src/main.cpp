@@ -55,9 +55,6 @@ int main() {
     glm::mat4 model = glm::mat4(1.0f);
     
     Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.03f);
-    bool isRunning = 0;
-    bool isProjXY = 0;
-
 
     glm::mat4 view;
     glm::mat4 projection;
@@ -70,8 +67,11 @@ int main() {
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
         if (window.isKeyPressed(Key::A)) camera.setYaw(dTime);
         if (window.isKeyPressed(Key::D)) camera.setYaw(-dTime);
-        if (window.isKeyPressed(Key::space)) isRunning = !isRunning;
-        if (window.isKeyPressed(Key::Z)) isProjXY = !isProjXY;
+        if (window.isKeyPressed(Key::space)) renderer.setRunning();
+        if (window.isKeyPressed(Key::Z)) renderer.setProjXY();
+        if (window.isKeyPressed(Key::Y)) renderer.setProjXZ();
+        if (window.isKeyPressed(Key::X)) renderer.setProjYZ();
+        if (window.isKeyPressed(Key::V)) renderer.setAllProj();
         if (window.isKeyPressed(Key::esc)) break;
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -79,9 +79,17 @@ int main() {
         dTime = timeValue - lastTimeValue;
         lastTimeValue = timeValue;
         
-        if (isProjXY){
+        if (renderer.getProjXY()){
             view = camera.getViewMatrixProj();
-            projection = camera.getProjectionXY(1.0f, window.getAspectRatio());
+            projection = camera.getProjectionXY(window.getAspectRatio());
+        }
+        else if (renderer.getProjXZ()){
+            view = camera.getViewMatrixProj();
+            projection = camera.getProjectionXZ(window.getAspectRatio());
+        }
+        else if (renderer.getProjYZ()){
+            view = camera.getViewMatrixProj();
+            projection = camera.getProjectionYZ(window.getAspectRatio());
         }
         else {
             view = camera.getViewMatrix();
@@ -89,7 +97,6 @@ int main() {
         }
 
         renderer.Step(projection, view, Consts::SPACE_SCALE);
-        if (isRunning) renderer.updateStep();
 
         glfwSwapBuffers(window.getHandle());
         window.pollEvents();

@@ -7,8 +7,15 @@
 
 class Renderer{
     std::vector<glm::mat2x3> states;
+
     int steps_count;
     int current_step;
+
+    bool isRunning;
+    bool isProjXY;
+    bool isProjXZ;
+    bool isProjYZ;
+
     Trace trace;
     Sphere sphere;
     Axes3D axes;
@@ -19,5 +26,12 @@ class Renderer{
     public:
     Renderer(std::vector<glm::mat2x3> st, float scale, float width, float radius);
     void Step(glm::mat4 projection, glm::mat4 view, float scale);
-    void updateStep();
+    void setProjXY();
+    void setProjXZ();
+    void setProjYZ();
+    void setAllProj();
+    void setRunning(){isRunning = !isRunning;}
+    bool getProjXY(){return isProjXY;}
+    bool getProjXZ(){return isProjXZ;}
+    bool getProjYZ(){return isProjYZ;}
 };

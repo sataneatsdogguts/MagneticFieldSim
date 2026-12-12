@@ -31,27 +31,27 @@ void Camera::setYaw(float deltaTime){
 glm::mat4 Camera::getViewMatrixProj(){
     glm::mat4 view;
     view = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -distance));
-    view = glm::rotate(view, glm::radians(-90.0f), glm::vec3(0.0f, 0.0f, 1.0f));
+    // view = glm::rotate(view, glm::radians(-90.0f), glm::vec3(0.0f, 0.0f, 1.0f));
     return view;
 }
  
-glm::mat4 Camera::getProjectionXY(float size, float aspectRatio){
+glm::mat4 Camera::getProjectionXY(float aspectRatio){
     return glm::mat4(
-            1.0f, 0.0f, 0.0f, 0.0f,
             0.0f, 1.0f*aspectRatio, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 1.0f
-            );
-}
-glm::mat4 Camera::getProjectionXZ(float size, float aspectRatio){
-    return glm::mat4(
             1.0f, 0.0f, 0.0f, 0.0f,
             0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 1.0f, 0.0f,
             0.0f, 0.0f, 0.0f, 1.0f
             );
 }
-glm::mat4 Camera::getProjectionYZ(float size, float aspectRatio){
+glm::mat4 Camera::getProjectionXZ(float aspectRatio){
+    return glm::mat4(
+            0.0f, 0.0f, 1.0f, 0.0f,
+            0.0f, 1.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 1.0f
+            );
+}
+glm::mat4 Camera::getProjectionYZ(float aspectRatio){
     return glm::mat4(
             0.0f, 0.0f, 1.0f, 0.0f,
             0.0f, 1.0f*aspectRatio, 0.0f, 0.0f,

@@ -28,14 +28,35 @@ Renderer::Renderer(std::vector<glm::mat2x3> st, float scale, float width, float 
     axes_program(shader_v, shader_f),
     sphere_program(sphere_shader_v, shader_f)
 {
+    isProjXY = 0;
+    isProjXZ = 0;
+    isProjYZ = 0;
+    isRunning = 0;
     states = st;
     trace = genTrace(scale, st);
     current_step = 0;
     steps_count = states.size()-1;
 }
 
-void Renderer::updateStep(){
-    if (current_step < steps_count) current_step++;
+void Renderer::setProjXY(){
+    isProjXY = 1;
+    isProjXZ = 0;
+    isProjYZ = 0;
+}
+void Renderer::setProjXZ(){
+    isProjXZ = 1;
+    isProjXY = 0;
+    isProjYZ = 0;
+}
+void Renderer::setProjYZ(){
+    isProjYZ = 1;
+    isProjXY = 0;
+    isProjXZ = 0;
+}
+void Renderer::setAllProj(){
+    isProjYZ = 0;
+    isProjXY = 0;
+    isProjXZ = 0;
 }
 
 void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale){
@@ -52,5 +73,7 @@ void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale){
     glm::mat4 model = glm::translate(glm::mat4(1.0f), states[current_step][0]*scale);
     sphere_program.setUniform("model", model);
     sphere.Draw();
+    
+    if (current_step < steps_count && isRunning) current_step++;
 
 }
