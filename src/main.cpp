@@ -10,15 +10,8 @@
 #include "renderer.h"
 #include "window.h"
 #include "camera.h"
+#include "simulationConfig.h"
 
-struct Particle{
-    double charge;
-    double mass;
-    glm::vec3 start_coord;
-    glm::vec3 start_velocity;
-    double w;
-    glm::mat2x3 state;
-};
 int main() {
     std::cout << "hello world!" << '\n';
 
@@ -30,10 +23,9 @@ int main() {
     Particle p {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
-        glm::vec3(0,10.4,0), //стартовые коорды
-        glm::vec3(100000.0f, 1000.0f, 50000.0f), //стартовая скорость 
-        Consts::MAGNETIC_VECTOR*Consts::ELECTRON_CHARGE/Consts::PROTON_MASS, //угловая скорость w
-        glm::mat2x3(p.start_coord, p.start_velocity), //начальное положение
+        Consts::MAGNETIC_VECTOR/10,
+        glm::vec3(0,10.0f,0), //стартовые коорды
+        glm::vec3(100000.0f, 50000.0f, 10000.0f), //стартовая скорость 
     };
 
     float lastTimeValue = 0;
@@ -41,14 +33,15 @@ int main() {
 
     glEnable(GL_DEPTH_TEST);
 
-    std::vector<glm::mat2x3> states = getStates(200, 10, p.w, p.start_velocity, p.start_coord);
+    std::vector<glm::mat2x3> states = getStates(500, 6, p.getW(), p.start_velocity, p.start_coord);
     
-    Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.03f);
+    Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.02f);
 
     glm::mat4 view;
     glm::mat4 projection;
 
     UI ui(window.getHandle());
+    SimulationConfig conf;
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
@@ -57,11 +50,11 @@ int main() {
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
         if (window.isKeyPressed(Key::A)) camera.setYaw(dTime);
         if (window.isKeyPressed(Key::D)) camera.setYaw(-dTime);
-        if (window.isKeyPressed(Key::space)) renderer.setRunning();
-        if (window.isKeyPressed(Key::Z)) renderer.setProjXY();
-        if (window.isKeyPressed(Key::Y)) renderer.setProjXZ();
-        if (window.isKeyPressed(Key::X)) renderer.setProjYZ();
-        if (window.isKeyPressed(Key::V)) renderer.setAllProj();
+        if (window.isKeyPressed(Key::space)) conf.isRunning = !conf.isRunning;
+        if (window.isKeyPressed(Key::Z)) conf.setProjXY();
+        if (window.isKeyPressed(Key::Y)) conf.setProjXZ();
+        if (window.isKeyPressed(Key::X)) conf.setProjYZ();
+        if (window.isKeyPressed(Key::V)) conf.setAllProj();
         if (window.isKeyPressed(Key::esc)) break;
         window.pollEvents();
 
@@ -69,15 +62,15 @@ int main() {
         dTime = timeValue - lastTimeValue;
         lastTimeValue = timeValue;
         
-        if (renderer.getProjXY()){
+        if (conf.isProjXY){
             view = camera.getViewXY();
             projection = camera.getOrtho(window.getAspectRatio());
         }
-        else if (renderer.getProjXZ()){
+        else if (conf.isProjXZ){
             view = camera.getViewXZ();
             projection = camera.getOrtho(window.getAspectRatio());
         }
-        else if (renderer.getProjYZ()){
+        else if (conf.isProjYZ){
             view = camera.getViewYZ();
             projection = camera.getOrtho(window.getAspectRatio());
         }
@@ -88,8 +81,8 @@ int main() {
 
         window.clear(0.0f, 0.0f, 0.0f);
 
-        renderer.Step(projection, view, Consts::SPACE_SCALE);
-        ui.DrawPanel("hello world!");
+        renderer.Step(projection, view, Consts::SPACE_SCALE, conf.isRunning);
+        ui.DrawPanel("hello world!", conf);
         
         window.swapBuffers();
     }
