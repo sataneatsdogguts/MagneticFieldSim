@@ -53,9 +53,9 @@ void Window::setSize(int new_width, int new_height){
     height = new_height;
     if (height>0) aspectRatio = (float)width/height;
     glViewport(0,0, new_width, new_height);
-    if (updateAR){
-        updateAR(aspectRatio);
-    }
+    // if (updateAR){
+    //     updateAR(aspectRatio);
+    // }
 }
 GLFWwindow* Window::getHandle(){
     return handle;

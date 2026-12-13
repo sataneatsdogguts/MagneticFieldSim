@@ -1,5 +1,5 @@
 #include <GLFW/glfw3.h>
-#include <functional>
+// #include <functional>
 #include <string>
 
 enum class Key {
@@ -20,7 +20,7 @@ class Window{
     float width;
     float height;
     float aspectRatio;
-    std::function<void(float ratio)> updateAR;
+    // std::function<void(float ratio)> updateAR;
 
     static void error_callback(int error_code, const char* description);
     static void window_close_callback(GLFWwindow * window);
@@ -34,7 +34,7 @@ public:
     float getTime();
     bool shouldClose() {return glfwWindowShouldClose(handle);}
     bool isKeyPressed(Key key) {return glfwGetKey(handle, static_cast<int>(key)) == GLFW_PRESS;}
-    void setUpdateARCallback(const std::function<void(float ratio)>& func) {updateAR = func;}
+    // void setUpdateARCallback(const std::function<void(float ratio)>& func) {updateAR = func;}
     void pollEvents();
     void setSize(int new_width, int new_height);
     float getWidth(){return width;}

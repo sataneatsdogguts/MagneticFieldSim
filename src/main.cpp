@@ -23,20 +23,20 @@ struct Particle{
     double w;
     glm::mat2x3 state;
 };
-float distance = 3.0f;
-//ОКНО И КАМЕРА
-Window window(960, 1200, "title");
-Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
-glm::mat4 projection = camera.getProjection();
-void setProjection(float AspectRatio){
-    camera.updateProjection(AspectRatio);
-    projection = camera.getProjection();
-};
+// glm::mat4 projection = camera.getProjection();
+// void setProjection(float AspectRatio){
+//     camera.updateProjection(AspectRatio);
+//     projection = camera.getProjection();
+// };
 
 int main() {
-    window.setUpdateARCallback(setProjection);
+    // window.setUpdateARCallback(setProjection);
     std::cout << "hello world!" << '\n';
 
+    float distance = 3.0f;
+    //ОКНО И КАМЕРА
+    Window window(960, 1200, "title");
+    Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
     //ИНИЦИАЛИЗАЦИЯ ОБЬЕКТОВ
     Particle p {
         Consts::ELECTRON_CHARGE, 
@@ -98,7 +98,7 @@ int main() {
         }
         else {
             view = camera.getViewMatrix();
-            projection = camera.getProjection();
+            projection = camera.getProjection(window.getAspectRatio());
         }
 
         renderer.Step(projection, view, Consts::SPACE_SCALE);
