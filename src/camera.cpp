@@ -1,5 +1,8 @@
 #include "camera.h"
+#include <glm/ext/matrix_clip_space.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
+#include <glm/ext/matrix_transform.hpp>
+#include <glm/ext/vector_float3.hpp>
 #include <glm/trigonometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -28,35 +31,29 @@ void Camera::setPitch(float deltaTime){
 void Camera::setYaw(float deltaTime){
     yaw += rotationSpeed*deltaTime;
 }
-glm::mat4 Camera::getViewMatrixProj(){
-    glm::mat4 view;
-    view = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -distance));
-    // view = glm::rotate(view, glm::radians(-90.0f), glm::vec3(0.0f, 0.0f, 1.0f));
-    return view;
+glm::mat4 Camera::getOrtho(float aspectRatio){
+    float scale = distance * 0.5f;
+    return glm::ortho(-scale*aspectRatio, scale*aspectRatio, -scale, scale, -100.0f, 100.0f);
 }
- 
-glm::mat4 Camera::getProjectionXY(float aspectRatio){
-    return glm::mat4(
-            0.0f, 1.0f*aspectRatio, 0.0f, 0.0f,
-            1.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 1.0f
-            );
+glm::mat4 Camera::getViewXY(){
+        return glm::lookAt(
+                glm::vec3(0.0f, 0.0f, distance),
+                cameraTarget,
+                glm::vec3(0.0, 1.0f, 0.0f)
+        );
+    }
+glm::mat4 Camera::getViewXZ(){
+    return glm::lookAt(
+            glm::vec3(0.0f, distance, 0.0f), 
+            cameraTarget,
+            glm::vec3(0.0f, 0.0f, 1.0f)
+        );
 }
-glm::mat4 Camera::getProjectionXZ(float aspectRatio){
-    return glm::mat4(
-            0.0f, 0.0f, 1.0f, 0.0f,
-            0.0f, 1.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 1.0f
-            );
-}
-glm::mat4 Camera::getProjectionYZ(float aspectRatio){
-    return glm::mat4(
-            0.0f, 0.0f, 1.0f, 0.0f,
-            0.0f, 1.0f*aspectRatio, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 1.0f
-            );
+glm::mat4 Camera::getViewYZ(){
+    return glm::lookAt(
+            glm::vec3(distance, 0.0f, 0.0f), 
+            cameraTarget, 
+            glm::vec3(0.0f, 1.0f, 0.0f)
+        );
 }
 

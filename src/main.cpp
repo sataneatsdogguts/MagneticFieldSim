@@ -80,16 +80,16 @@ int main() {
         lastTimeValue = timeValue;
         
         if (renderer.getProjXY()){
-            view = camera.getViewMatrixProj();
-            projection = camera.getProjectionXY(window.getAspectRatio());
+            view = camera.getViewXY();
+            projection = camera.getOrtho(window.getAspectRatio());
         }
         else if (renderer.getProjXZ()){
-            view = camera.getViewMatrixProj();
-            projection = camera.getProjectionXZ(window.getAspectRatio());
+            view = camera.getViewXZ();
+            projection = camera.getOrtho(window.getAspectRatio());
         }
         else if (renderer.getProjYZ()){
-            view = camera.getViewMatrixProj();
-            projection = camera.getProjectionYZ(window.getAspectRatio());
+            view = camera.getViewYZ();
+            projection = camera.getOrtho(window.getAspectRatio());
         }
         else {
             view = camera.getViewMatrix();
