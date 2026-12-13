@@ -5,6 +5,13 @@
 
 float getPeriod(float w){return 2 * Consts::PI / w;}
 
+double Particle::getW(){
+    return magnetic_vector*charge/mass;
+}
+glm::mat2x3 Particle::getStartState(){
+    return glm::mat2x3(start_coord, start_velocity);
+}
+
 glm::vec3 getVelocityAnalytical(double time, glm::vec3 startVelocity, double w){
     glm::vec3 velocity;
     double angle = w*time;

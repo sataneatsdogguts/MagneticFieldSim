@@ -1,5 +1,6 @@
 #pragma once
 #include <glm/ext/matrix_float2x3.hpp>
+#include <glm/ext/vector_float3.hpp>
 #include <glm/vec3.hpp>
 #include <glm/mat2x3.hpp>
 #include <glm/trigonometric.hpp>
@@ -14,6 +15,16 @@ namespace Consts {
     constexpr float SPACE_SCALE = 0.05f; //масштаб пространства
 }
 
+struct Particle{
+    double charge;
+    double mass;
+    double magnetic_vector;
+    glm::vec3 start_coord;
+    glm::vec3 start_velocity;
+
+    double getW();
+    glm::mat2x3 getStartState();
+};
 
 glm::vec3 getVelocityAnalytical(double time, glm::vec3 startVelocity, double w);
 glm::vec3 getCoordAnalytical(double time, glm::vec3 startVelocity, glm::vec3 startCoord, double w);
