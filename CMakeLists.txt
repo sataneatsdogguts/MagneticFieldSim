@@ -16,7 +16,15 @@ add_executable(${PROJECT_NAME}
     src/camera.cpp
     src/shapes.cpp
     src/renderer.cpp
+    src/ui.cpp
     glad/src/glad.c
+    imgui/imgui.cpp
+    imgui/imgui_demo.cpp
+    imgui/imgui_draw.cpp
+    imgui/imgui_tables.cpp
+    imgui/imgui_widgets.cpp
+    imgui/backends/imgui_impl_glfw.cpp
+    imgui/backends/imgui_impl_opengl3.cpp
 )
 target_compile_options(${PROJECT_NAME} PRIVATE
     -Wall
@@ -30,6 +38,8 @@ target_link_options(${PROJECT_NAME} PRIVATE
 )
 target_include_directories(${PROJECT_NAME} PRIVATE
     glad/include
+    imgui/backends
+    imgui
     include
 )
 

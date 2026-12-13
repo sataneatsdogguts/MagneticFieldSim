@@ -9,6 +9,7 @@
 #include <glad/glad.h>
 #include <vector>
 
+#include "ui.h"
 #include "physics.h"
 #include "renderer.h"
 #include "window.h"
@@ -52,16 +53,19 @@ int main() {
     glEnable(GL_DEPTH_TEST);
 
     std::vector<glm::mat2x3> states = getStates(200, 10, p.w, p.start_velocity, p.start_coord);
-    glm::mat4 model = glm::mat4(1.0f);
     
     Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.03f);
 
     glm::mat4 view;
     glm::mat4 projection;
 
+    UI ui(window.getHandle());
+
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
-    
+        
+        window.pollEvents();
+
         //проверка ввода
         if (window.isKeyPressed(Key::W)) camera.setPitch(dTime);
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
@@ -75,6 +79,7 @@ int main() {
         if (window.isKeyPressed(Key::esc)) break;
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
         float timeValue = window.getTime();
         dTime = timeValue - lastTimeValue;
         lastTimeValue = timeValue;
@@ -97,10 +102,9 @@ int main() {
         }
 
         renderer.Step(projection, view, Consts::SPACE_SCALE);
+        ui.DrawPanel("hello world!");
 
         glfwSwapBuffers(window.getHandle());
-        window.pollEvents();
     }
-
     return 0;
 }
