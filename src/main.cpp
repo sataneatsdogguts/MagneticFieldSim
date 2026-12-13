@@ -23,14 +23,7 @@ struct Particle{
     double w;
     glm::mat2x3 state;
 };
-// glm::mat4 projection = camera.getProjection();
-// void setProjection(float AspectRatio){
-//     camera.updateProjection(AspectRatio);
-//     projection = camera.getProjection();
-// };
-
 int main() {
-    // window.setUpdateARCallback(setProjection);
     std::cout << "hello world!" << '\n';
 
     float distance = 3.0f;
