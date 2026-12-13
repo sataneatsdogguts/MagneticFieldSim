@@ -28,13 +28,15 @@ public:
     Window(float width, float height, const std::string title);
     ~Window();
     GLFWwindow* getHandle();
+    void pollEvents();
+    void clear(float r, float g, float b);
+    void swapBuffers();
+    void setSize(int new_width, int new_height);
     float getAspectRatio();
     float getTime();
-    bool shouldClose() {return glfwWindowShouldClose(handle);}
-    bool isKeyPressed(Key key) {return glfwGetKey(handle, static_cast<int>(key)) == GLFW_PRESS;}
-    void pollEvents();
-    void setSize(int new_width, int new_height);
     float getWidth(){return width;}
     float getHeight(){return height;}
+    bool shouldClose() {return glfwWindowShouldClose(handle);}
+    bool isKeyPressed(Key key) {return glfwGetKey(handle, static_cast<int>(key)) == GLFW_PRESS;}
 };
 

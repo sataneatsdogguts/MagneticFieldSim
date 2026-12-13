@@ -1,10 +1,6 @@
 #include <glm/ext/matrix_float2x3.hpp>
-#include <glm/ext/matrix_float4x4.hpp>
-#include <glm/ext/matrix_transform.hpp>
 #include <glm/ext/vector_float3.hpp>
-#include <glm/gtc/matrix_transform.hpp>
 #include <glm/mat2x3.hpp>
-#include <glm/trigonometric.hpp>
 #include <iostream>
 #include <glad/glad.h>
 #include <vector>
@@ -56,9 +52,6 @@ int main() {
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
-        
-        window.pollEvents();
-
         //проверка ввода
         if (window.isKeyPressed(Key::W)) camera.setPitch(dTime);
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
@@ -70,8 +63,7 @@ int main() {
         if (window.isKeyPressed(Key::X)) renderer.setProjYZ();
         if (window.isKeyPressed(Key::V)) renderer.setAllProj();
         if (window.isKeyPressed(Key::esc)) break;
-
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        window.pollEvents();
 
         float timeValue = window.getTime();
         dTime = timeValue - lastTimeValue;
@@ -94,10 +86,12 @@ int main() {
             projection = camera.getProjection(window.getAspectRatio());
         }
 
+        window.clear(0.0f, 0.0f, 0.0f);
+
         renderer.Step(projection, view, Consts::SPACE_SCALE);
         ui.DrawPanel("hello world!");
-
-        glfwSwapBuffers(window.getHandle());
+        
+        window.swapBuffers();
     }
     return 0;
 }
