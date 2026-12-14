@@ -39,6 +39,9 @@ Program::Program(const char* const v_sh, const char* const f_sh){
             std::cerr << infoLog << '\n';
         }
 };
+Program::~Program(){
+    glDeleteProgram(pr);
+}
 
 void Program::use(){
     glUseProgram(pr);
