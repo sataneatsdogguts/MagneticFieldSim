@@ -4,14 +4,14 @@
 #include <glm/ext/matrix_transform.hpp>
 
 
-Trace genTrace(float scale, std::vector<glm::mat2x3> states){
+Trace *genTrace(float scale, std::vector<glm::mat2x3> states){
     std::vector<float> *points = new std::vector<float>;
     for (int i = 0; i < states.size(); i++) {
         points->push_back(states[i][0][0]*scale);
         points->push_back(states[i][0][1]*scale);
         points->push_back(states[i][0][2]*scale);
     };
-    Trace trace(points, 1.0f, 1.0f, 1.0f);
+    Trace *trace = new Trace(points, 1.0f, 1.0f, 1.0f);
     delete points;
     return trace;
 }
@@ -28,10 +28,18 @@ Renderer::Renderer(std::vector<glm::mat2x3> st, float scale, float width, float 
     axes_program(shader_v, shader_f),
     sphere_program(sphere_shader_v, shader_f)
 {
+    UpdateStates(st, scale);
+}
+Renderer::~Renderer(){
+    delete trace;
+}
+
+void Renderer::UpdateStates(std::vector<glm::mat2x3> st, float scale){
     states = st;
-    trace = genTrace(scale, st);
-    current_step = 0;
     steps_count = states.size()-1;
+    current_step = 0;
+    delete trace;
+    trace = genTrace(scale, states);
 }
 
 void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning){
@@ -39,7 +47,7 @@ void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRu
     axes_program.setUniform("projection", projection);
     axes_program.setUniform("view", view);
     axes.Draw(2);
-    trace.Draw(current_step, 1.0f);
+    trace->Draw(current_step, 1.0f);
 
     sphere_program.use();
     sphere_program.setUniform("projection", projection);
@@ -50,3 +58,4 @@ void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRu
     
     if (current_step < steps_count && isRunning) current_step++;
 }
+

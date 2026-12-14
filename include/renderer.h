@@ -11,7 +11,7 @@ class Renderer{
     int steps_count;
     int current_step;
 
-    Trace trace;
+    Trace *trace;
     Sphere sphere;
     Axes3D axes;
 
@@ -20,5 +20,7 @@ class Renderer{
 
     public:
     Renderer(std::vector<glm::mat2x3> st, float scale, float width, float radius);
+    ~Renderer();
+    void UpdateStates(std::vector<glm::mat2x3> st, float scale);
     void Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning);
 };
