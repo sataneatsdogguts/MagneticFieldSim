@@ -53,5 +53,8 @@ struct SimulationConfig {
     double getMass(){
         return mass*1.6605e-27;
     }
+    float getW(){
+        return magnetic_vector*this->getCharge()/this->getMass();
+    }
 };
 
