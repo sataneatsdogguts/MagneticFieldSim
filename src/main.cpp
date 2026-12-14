@@ -24,9 +24,10 @@ int main() {
         Consts::ELECTRON_CHARGE, 
         Consts::PROTON_MASS, 
         Consts::MAGNETIC_VECTOR/10,
-        glm::vec3(0,10.0f,0), //стартовые коорды
+        glm::vec3(20,10.0f,0), //стартовые коорды
         glm::vec3(100000.0f, 50000.0f, 10000.0f), //стартовая скорость 
     };
+    SimulationConfig conf;
 
     float lastTimeValue = 0;
     float dTime = 0;
@@ -35,13 +36,12 @@ int main() {
 
     std::vector<glm::mat2x3> states = getStates(500, 6, p.getW(), p.start_velocity, p.start_coord);
     
-    Renderer renderer(states, Consts::SPACE_SCALE, 1.0f, 0.02f);
+    Renderer renderer(states, conf.space_scale, 1.0f, 0.02f);
 
     glm::mat4 view;
     glm::mat4 projection;
 
     UI ui(window.getHandle());
-    SimulationConfig conf;
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
@@ -81,7 +81,7 @@ int main() {
 
         window.clear(0.0f, 0.0f, 0.0f);
 
-        renderer.Step(projection, view, Consts::SPACE_SCALE, conf.isRunning);
+        renderer.Step(projection, view, conf.space_scale, conf.isRunning);
         ui.DrawPanel("hello world!", conf);
         
         window.swapBuffers();

@@ -1,4 +1,8 @@
 #include "ui.h"
+#include "imgui.h"
+#include "physics.h"
+#include "simulationConfig.h"
+#include <iostream>
 
 UI::UI(GLFWwindow * window){
         IMGUI_CHECKVERSION();
@@ -9,14 +13,41 @@ UI::UI(GLFWwindow * window){
         ImGui_ImplGlfw_InitForOpenGL(window, true);
         ImGui_ImplOpenGL3_Init("#version 330");
 }
-void UI::DrawPanel(const std::string &title){
+void UI::DrawPanel(const std::string &title, SimulationConfig &conf){
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
+// ImGui::SetNextWindowSize(ImVec2(300, 150), ImGuiCond_FirstUseEver);
         ImGui::Begin(title.c_str());
-        ImGui::Text("hello world!");
-        static float value = 0.5f;
-        ImGui::SliderFloat("value", &value, 0.0f, 1.0f);
+        ImGui::SliderFloat("charge", &conf.charge, -5.0f, 5.0f);
+        ImGui::SliderFloat("mass", &conf.mass, 1, 5.0f);
+        ImGui::SliderFloat("magnetic", &conf.magnetic_vector, Consts::MAGNETIC_VECTOR/10, 1.0f);
+        ImGui::Text("start coords");
+        ImGui::SliderFloat("x0", &conf.st_x, -20.0f, 20.0f);
+        ImGui::SliderFloat("y0", &conf.st_y, -20.0f, 20.0f);
+        ImGui::SliderFloat("z0", &conf.st_z, -20.0f, 20.0f);
+        ImGui::Text("start velocity");
+        ImGui::SliderFloat("vx0", &conf.st_vx, -100000.0f, 100000);
+        ImGui::SliderFloat("vy0", &conf.st_vy, -100000.0f, 100000);
+        ImGui::SliderFloat("vz0", &conf.st_vz, -100000.0f, 100000);
+        ImGui::Text("simulation");
+        ImGui::SliderFloat("anim. speed", &conf.time_scale, 1, 3);
+
+        if (ImGui::Button("accept")) std::cout << "www\n" ;
+        ImGui::SameLine();
+        if (ImGui::Button("reset")) conf.ResetToDefaults();
+        ImGui::SameLine();
+        if (ImGui::Button("start")) conf.isRunning = 1;
+        ImGui::SameLine();
+        if (ImGui::Button("stop")) conf.isRunning = 0;
+        if(ImGui::Button("XY")) conf.setProjXY();
+        ImGui::SameLine();
+        if(ImGui::Button("XZ")) conf.setProjXZ();
+        ImGui::SameLine();
+        if(ImGui::Button("YZ")) conf.setProjYZ();
+        ImGui::SameLine();
+        if(ImGui::Button("3D")) conf.setAllProj();
+
         ImGui::End();
         ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
