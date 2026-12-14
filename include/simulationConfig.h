@@ -1,15 +1,14 @@
 #pragma once
 
-#include "physics.h"
 struct SimulationConfig {
     // параметры particle
-    float charge = Consts::ELECTRON_CHARGE;
-    float mass = Consts::PROTON_MASS;
-    float magnetic_vector = Consts::MAGNETIC_VECTOR;
-    float st_x = 0.0f;
+    float charge = 1; //элементарные единицы
+    float mass = 1.0073f; //а.е.м.
+    float magnetic_vector = 0.001f; //Тл
+    float st_x = 0.0f; //м
     float st_y = 0.0f;
     float st_z = 0.0f;
-    float st_vx = 100000.0f;
+    float st_vx = 100000.0f; // м/с
     float st_vy = 0.0f;
     float st_vz = 50000.0f;
 
@@ -19,6 +18,10 @@ struct SimulationConfig {
     bool isProjXZ = 0;
     bool isProjYZ = 0;
     // bool showFieldLines = 0;
+    
+    //масштаб
+    float time_scale = 30.0f;
+    float space_scale = 0.03;
     
     //метод для сброса параметров
     void ResetToDefaults() {
@@ -43,6 +46,12 @@ struct SimulationConfig {
     isProjYZ = 0;
     isProjXY = 0;
     isProjXZ = 0;
+    }
+    double getCharge(){
+        return charge*1.602e-19;
+    }
+    double getMass(){
+        return mass*1.6605e-27;
     }
 };
 
