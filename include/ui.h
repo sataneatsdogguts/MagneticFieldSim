@@ -8,6 +8,7 @@
 class UI{
     public:
         UI(GLFWwindow * window);
-        void DrawPanel(const std::string &title, SimulationConfig &conf);
+        void DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet);
+        void EndPanel();
         ~UI();
 };

@@ -13,7 +13,7 @@ UI::UI(GLFWwindow * window){
         ImGui_ImplGlfw_InitForOpenGL(window, true);
         ImGui_ImplOpenGL3_Init("#version 330");
 }
-void UI::DrawPanel(const std::string &title, SimulationConfig &conf){
+void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet){
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
@@ -33,7 +33,7 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf){
         ImGui::Text("simulation");
         ImGui::SliderFloat("anim. speed", &conf.time_scale, 1, 3);
 
-        if (ImGui::Button("accept")) std::cout << "www\n" ;
+        if (ImGui::Button("accept")) isSet = 1;
         ImGui::SameLine();
         if (ImGui::Button("reset")) conf.ResetToDefaults();
         ImGui::SameLine();
@@ -48,6 +48,8 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf){
         ImGui::SameLine();
         if(ImGui::Button("3D")) conf.setAllProj();
 
+}
+void UI::EndPanel(){
         ImGui::End();
         ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
