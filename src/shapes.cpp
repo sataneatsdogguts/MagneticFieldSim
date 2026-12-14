@@ -136,7 +136,7 @@ void Sphere::Draw(){
 };
 
 Sphere::~Sphere(){
-    glDeleteBuffers(1, &vao);
+    glDeleteVertexArrays(1, &vao);
     glDeleteBuffers(1, &vbo);
     glDeleteBuffers(1, &ebo);
     vao = 0;
@@ -171,10 +171,11 @@ void Trace::Draw(int point_count, float size){
     glBindVertexArray(vao);
     glPointSize(size);
     glDrawArrays(GL_POINTS, 0, point_count);
+    glBindVertexArray(0);
 }
 
 Trace::~Trace(){
-    glDeleteBuffers(1, &vao);
+    glDeleteVertexArrays(1, &vao);
     glDeleteBuffers(1, &vbo);
     vao = 0;
     vbo = 0;
