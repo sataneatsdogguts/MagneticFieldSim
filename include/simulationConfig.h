@@ -4,7 +4,7 @@ struct SimulationConfig {
     // параметры particle
     float charge = 1; //элементарные единицы
     float mass = 1.0073f; //а.е.м.
-    float magnetic_vector = 0.001f; //Тл
+    float magnetic_vector = 1.0f; //мТл
     float st_x = 0.0f; //м
     float st_y = 0.0f;
     float st_z = 0.0f;
@@ -47,6 +47,9 @@ struct SimulationConfig {
     isProjXY = 0;
     isProjXZ = 0;
     }
+    double getMagneticVector(){
+        return magnetic_vector / 1000;
+    }
     double getCharge(){
         return charge*1.602e-19;
     }
@@ -54,7 +57,7 @@ struct SimulationConfig {
         return mass*1.6605e-27;
     }
     float getW(){
-        return magnetic_vector*this->getCharge()/this->getMass();
+        return this->getMagneticVector() * this->getCharge() / this->getMass();
     }
 };
 
