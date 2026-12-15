@@ -1,12 +1,13 @@
 #pragma once
 #include <glm/ext/matrix_float2x3.hpp>
 #include <vector>
+#include <array>
 
 #include "shapes.h"
 #include "shaders.h"
 
 class Renderer{
-    std::vector<glm::mat2x3> states;
+    std::vector<std::array<double, 6>> states;
 
     int steps_count;
     int current_step;
@@ -19,8 +20,8 @@ class Renderer{
     Program sphere_program;
 
     public:
-    Renderer(std::vector<glm::mat2x3> st, float scale, float width, float radius);
+    Renderer(std::vector<std::array<double, 6>> st, float scale, float width, float radius);
     ~Renderer();
-    void UpdateStates(std::vector<glm::mat2x3> st, float scale);
+    void UpdateStates(std::vector<std::array<double, 6>> st, float scale);
     void Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning);
 };

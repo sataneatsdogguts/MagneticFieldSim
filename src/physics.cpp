@@ -2,6 +2,7 @@
 #include <glm/ext/matrix_float2x3.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <iostream>
+#include <vector>
 
 float getPeriod(float w){return 2 * Consts::PI / w;}
 
@@ -37,19 +38,52 @@ glm::mat2x3 getState(glm::mat2x3 startMotionEquation, double w){
             );
     return result;
 }
-glm::mat2x3 getState_RK4(glm::mat2x3 startMotionEquation, float t, double w){
-    glm::mat2x3 MotionEquation = startMotionEquation;
-    int N = 1000;
-    float dt = t / N;
-    glm::mat2x3 k1, k2, k3, k4;
+Equation getState_RK4(Equation &eq, float dt, double w){
+    int N = 6;
+    Equation k1 = getValues(eq, w);
+    Equation temp;
+    // Второй шаг
+    for (int i = 0; i < N; i++)
+        temp[i] = eq[i] + dt * k1[i] / 2.0;
+    Equation k2 = getValues(temp, w);
+    // Третий  шаг
+    for (int i = 0; i < N; i++)
+        temp[i] = eq[i] + dt * k2[i] / 2.0;
+    Equation k3 = getValues(temp, w);
+    // Четвертый шаг
+    for (int i = 0; i < N; i++)
+        temp[i] = eq[i] + dt * k3[i];
+    Equation k4 = getValues(temp, w);
+    // Вычисление нового состояния
+    Equation res;
     for (int i = 0; i < N; i++) {
-        k1 = getState(MotionEquation, w);
-        k2 = getState(MotionEquation + dt/2 * k1, w);
-        k3 = getState(MotionEquation + dt/2 * k2, w);
-        k4 = getState(MotionEquation + dt * k3, w);
-        MotionEquation = MotionEquation + dt/6 * (k1 + 2.0f*k2 + 2.0f*k3 + k4);
-     } 
-    return MotionEquation;
+        res[i] = eq[i] + dt / 6.0 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
+    }
+    return res;
+}
+
+Equation getValues(Equation &eq, double w){
+    return{
+        w* eq[1],
+        -w*eq[0],
+        0,
+        eq[0],
+        eq[1],
+        eq[2]
+    };
+}
+std::vector<Equation> getStates(int steps, double w, Equation st_state){
+    double period = 2*Consts::PI / w;
+    int steps_per_turn = 200;
+    double dt = period/steps_per_turn;
+    std::vector<Equation> states;
+    Equation cur_state = st_state;
+    states.push_back(cur_state);
+    for (int i = 0; i< steps; i++){
+        cur_state = getState_RK4(cur_state, dt, w);
+        states.push_back(cur_state);
+    }
+    return states;
 }
 
 std::vector<glm::mat2x3> getStates(int steps, int turn_count, float w, glm::vec3 st_velocity, glm::vec3 st_coord){
@@ -70,29 +104,29 @@ std::vector<glm::mat2x3> getStates(int steps, int turn_count, float w, glm::vec3
      } 
     return states;
 }
-void printState(glm::mat2x3 state){
-    for (int i = 0; i < 2; ++i) {
-       for (int j = 0; j < 3; ++j) {
-           std::cout << state[i][j] << '\n';
-        } 
-       std::cout << '\n';
-    }
-       std::cout << '\n' << '\n';
-}
-
-void TestRK4(glm::mat2x3 startState, float t, glm::vec3 st_velocity, glm::vec3 st_coord, float w){
-    glm::vec3 velocity = getVelocityAnalytical(t, st_velocity, w);
-    glm::vec3 coord = getCoordAnalytical(t, st_velocity, st_coord, w);
-
-    std::cout << coord.x << '\n' << coord.y << '\n' << coord.z << '\n';
-    std::cout << velocity.x << '\n' << velocity.y << '\n' << velocity.z << '\n';
-
-    std::cout << '\n';
-
-    glm::mat2x3 res = getState_RK4(startState, t, w);
-    for (int i = 0; i < 2; i++) {
-        for (int j = 0; j < 3; j++) {
-            std::cout << res [i][j] << '\n';
-        }
-    }
-}
+// void printState(glm::mat2x3 state){
+//     for (int i = 0; i < 2; ++i) {
+//        for (int j = 0; j < 3; ++j) {
+//            std::cout << state[i][j] << '\n';
+//         } 
+//        std::cout << '\n';
+//     }
+//        std::cout << '\n' << '\n';
+// }
+//
+// void TestRK4(glm::mat2x3 startState, float t, glm::vec3 st_velocity, glm::vec3 st_coord, float w){
+//     glm::vec3 velocity = getVelocityAnalytical(t, st_velocity, w);
+//     glm::vec3 coord = getCoordAnalytical(t, st_velocity, st_coord, w);
+//
+//     std::cout << coord.x << '\n' << coord.y << '\n' << coord.z << '\n';
+//     std::cout << velocity.x << '\n' << velocity.y << '\n' << velocity.z << '\n';
+//
+//     std::cout << '\n';
+//
+//     glm::mat2x3 res = getState_RK4(startState, t, w);
+//     for (int i = 0; i < 2; i++) {
+//         for (int j = 0; j < 3; j++) {
+//             std::cout << res [i][j] << '\n';
+//         }
+//     }
+// }

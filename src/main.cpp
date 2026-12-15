@@ -1,3 +1,4 @@
+#include <array>
 #include <glm/ext/matrix_float2x3.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/mat2x3.hpp>
@@ -24,13 +25,13 @@ int main() {
     Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 
     //ИНИЦИАЛИЗАЦИЯ ОБЬЕКТОВ
-    // Particle p {
-    //     Consts::ELECTRON_CHARGE, 
-    //     Consts::PROTON_MASS, 
-    //     Consts::MAGNETIC_VECTOR,
-    //     glm::vec3(0,0.0f,0), //стартовые коорды
-    //     glm::vec3(100000.0f, 50000.0f, 10000.0f), //стартовая скорость 
-    // };
+    Particle p {
+        Consts::ELECTRON_CHARGE, 
+        Consts::PROTON_MASS, 
+        Consts::MAGNETIC_VECTOR,
+        glm::vec3(0,0.0f,0), //стартовые коорды
+        glm::vec3(100000.0f, 50000.0f, 10000.0f), //стартовая скорость 
+    };
 
     float lastTimeValue = 0;
     float dTime = 0;
@@ -38,10 +39,11 @@ int main() {
     glEnable(GL_DEPTH_TEST);
 
     SimulationConfig conf;
-    std::vector<glm::mat2x3> states = getStates(
-                    300, 6, conf.getW(), 
-                    glm::vec3(conf.st_vx, conf.st_vy, conf.st_vz), 
-                    glm::vec3(conf.st_x, conf.st_y, conf.st_z)
+    std::vector<Equation> states = getStates(
+                    3, 
+                    conf.getW(), 
+                    {conf.st_vx, conf.st_vy, conf.st_vz,
+                    conf.st_x, conf.st_y, conf.st_z}
             );
     Renderer renderer(states, conf.space_scale, 1.0f, 0.02f);
     UI ui(window.getHandle());
@@ -92,10 +94,12 @@ int main() {
             std::cout << "changed" << '\n';
             conf.isRunning = 0;
             states = getStates(
-                    500, 6, conf.getW(), 
-                    glm::vec3(conf.st_vx, conf.st_vy, conf.st_vz), 
-                    glm::vec3(conf.st_x, conf.st_y, conf.st_z)
-                        );
+                    3, 
+                    conf.getW(), 
+                    {conf.st_vx, conf.st_vy, conf.st_vz,
+                    conf.st_x, conf.st_y, conf.st_z}
+            );
+
                     renderer.UpdateStates(states, conf.space_scale);
             isSet = 0;
         }
