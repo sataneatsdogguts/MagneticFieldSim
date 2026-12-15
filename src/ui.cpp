@@ -35,7 +35,7 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
 
         if (ImGui::Button("accept")) isSet = 1;
         ImGui::SameLine();
-        if (ImGui::Button("reset")) conf.ResetToDefaults();
+        if (ImGui::Button("reset")){ conf.ResetToDefaults(); isSet = 1;}
         ImGui::SameLine();
         if (ImGui::Button("start")) conf.isRunning = 1;
         ImGui::SameLine();
