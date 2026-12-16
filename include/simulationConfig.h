@@ -2,9 +2,9 @@
 
 struct SimulationConfig {
     // параметры particle
-    float charge = 1; //элементарные единицы
+    float charge = 3; //элементарные единицы
     float mass = 1.0073f; //а.е.м.
-    float magnetic_vector = 1.0f; //мТл
+    float magnetic_vector = 0.5f; //мТл
     float st_x = 0.0f; //м
     float st_y = 0.0f;
     float st_z = 0.0f;
@@ -22,11 +22,19 @@ struct SimulationConfig {
     
     //масштаб
     // float time_scale = 30.0f;
-    float space_scale = 0.03;
+    float space_scale = 0.05;
     
     //метод для сброса параметров
-    void ResetToDefaults() {
-        *this = SimulationConfig{};
+    void resetToDefaults() {
+        charge = 3; 
+        mass = 1.0073f; 
+        magnetic_vector = 0.5f; 
+        st_x = 0.0f; 
+        st_y = 0.0f;
+        st_z = 0.0f;
+        st_vx = 100000.0f; 
+        st_vy = 0.0f;
+        st_vz = 50000.0f;
     }
 
     void setProjXZ(){
@@ -61,6 +69,40 @@ struct SimulationConfig {
     }
     float getW(){
         return this->getMagneticVector() * this->getCharge() / this->getMass();
+    }
+
+    void TestProton(){
+        charge = 1; 
+        mass = 1.0073f; 
+        magnetic_vector = 0.1f; 
+        st_x = 0.0f; 
+        st_y = 0.0f;
+        st_z = 0.0f;
+        st_vx = 10000.0f; 
+        st_vy = 0.0f;
+        st_vz = 50000.0f;
+    }
+    void TestNeutron(){
+        charge = 0; 
+        mass = 1.0073f; 
+        magnetic_vector = 0.1f; 
+        st_x = 0.0f; 
+        st_y = 0.0f;
+        st_z = 0.0f;
+        st_vx = 10000.0f; 
+        st_vy = 0.0f;
+        st_vz = 50000.0f;
+    }
+    void TestNullMagneticVector(){
+        charge = 3; 
+        mass = 1.0073f; 
+        magnetic_vector = 0.0f; 
+        st_x = 0.0f; 
+        st_y = 0.0f;
+        st_z = 0.0f;
+        st_vx = 10000.0f; 
+        st_vy = 0.0f;
+        st_vz = 50000.0f;
     }
 };
 

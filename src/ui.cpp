@@ -34,11 +34,12 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
 
         if (ImGui::Button("accept")) isSet = 1;
         ImGui::SameLine();
-        if (ImGui::Button("reset")){ conf.ResetToDefaults(); isSet = 1;}
+        if (ImGui::Button("reset")){ conf.resetToDefaults(); isSet = 1;}
         ImGui::SameLine();
         if (ImGui::Button("start")) conf.isRunning = 1;
         ImGui::SameLine();
         if (ImGui::Button("stop")) conf.isRunning = 0;
+
         if(ImGui::Button("XY")) conf.setProjXY();
         ImGui::SameLine();
         if(ImGui::Button("XZ")) conf.setProjXZ();
@@ -46,6 +47,13 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         if(ImGui::Button("YZ")) conf.setProjYZ();
         ImGui::SameLine();
         if(ImGui::Button("3D")) conf.setAllProj();
+
+        ImGui::Text("tests");
+        if(ImGui::Button("proton")) {conf.TestProton(); isSet = 1;}
+        ImGui::SameLine();
+        if(ImGui::Button("neutron")) {conf.TestNeutron(); isSet = 1;}
+        ImGui::SameLine();
+        if(ImGui::Button("zero magnetic vector")) {conf.TestNullMagneticVector(); isSet = 1;}
 
 }
 void UI::EndPanel(){
