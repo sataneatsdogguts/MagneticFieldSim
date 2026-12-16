@@ -16,17 +16,6 @@ namespace Consts {
     constexpr float SPACE_SCALE = 0.05f; //масштаб пространства
 }
 
-// struct Particle{
-//     double charge;
-//     double mass;
-//     double magnetic_vector;
-//     glm::vec3 start_coord;
-//     glm::vec3 start_velocity;
-//
-//     double getW();
-//     glm::mat2x3 getStartState();
-// };
-
 using Equation = std::array<double, 6>;
 // {
 //     vx, vy, vz,
@@ -34,15 +23,6 @@ using Equation = std::array<double, 6>;
 // };
 Equation getValues(Equation &eq, double w);
 
-glm::vec3 getVelocityAnalytical(double time, glm::vec3 startVelocity, double w);
-glm::vec3 getCoordAnalytical(double time, glm::vec3 startVelocity, glm::vec3 startCoord, double w);
-
-glm::mat2x3 getState(glm::mat2x3 startMotionEquation, double w);
 Equation getState_RK4(Equation &eq, float t, double w);
 std::vector<Equation> getStates(int steps, double w, Equation st_state);
 
-float getPeriod(float w);
-std::vector<glm::mat2x3> getStates(int steps, int turn_count, float w, glm::vec3 st_velocity, glm::vec3 st_coord);
-void printState(glm::mat2x3 state);
-
-void TestRK4(glm::mat2x3 startState, float t, glm::vec3 st_velocity, glm::vec3 st_coord, float w);
