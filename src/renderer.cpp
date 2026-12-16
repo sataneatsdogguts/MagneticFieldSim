@@ -53,7 +53,7 @@ void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRu
     sphere_program.use();
     sphere_program.setUniform("projection", projection);
     sphere_program.setUniform("view", view);
-    glm::mat4 model = glm::translate(glm::mat4(1.0f), glm::vec3(states[current_step][1])*scale);
+    glm::mat4 model = glm::translate(glm::mat4(1.0f), glm::vec3(states[current_step][3], states[current_step][4], states[current_step][5])*scale);
     sphere_program.setUniform("model", model);
     sphere.Draw();
     
