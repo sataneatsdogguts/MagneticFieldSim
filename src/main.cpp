@@ -15,6 +15,7 @@
 
 int main() {
     std::cout << "hello world!" << '\n';
+    const int turn_count = 10;
 
     //ОКНО И КАМЕРА
     Window window(960, 1200, "title");
@@ -24,15 +25,6 @@ int main() {
     float distance = 3.0f;
     Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 
-    //ИНИЦИАЛИЗАЦИЯ ОБЬЕКТОВ
-    Particle p {
-        Consts::ELECTRON_CHARGE, 
-        Consts::PROTON_MASS, 
-        Consts::MAGNETIC_VECTOR,
-        glm::vec3(0,0.0f,0), //стартовые коорды
-        glm::vec3(100000.0f, 50000.0f, 10000.0f), //стартовая скорость 
-    };
-
     float lastTimeValue = 0;
     float dTime = 0;
 
@@ -40,7 +32,7 @@ int main() {
 
     SimulationConfig conf;
     std::vector<Equation> states = getStates(
-                    3, 
+                    turn_count, 
                     conf.getW(), 
                     {conf.st_vx, conf.st_vy, conf.st_vz,
                     conf.st_x, conf.st_y, conf.st_z}
@@ -94,7 +86,7 @@ int main() {
             std::cout << "changed" << '\n';
             conf.isRunning = 0;
             states = getStates(
-                    3, 
+                    turn_count, 
                     conf.getW(), 
                     {conf.st_vx, conf.st_vy, conf.st_vz,
                     conf.st_x, conf.st_y, conf.st_z}

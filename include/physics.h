@@ -16,16 +16,16 @@ namespace Consts {
     constexpr float SPACE_SCALE = 0.05f; //масштаб пространства
 }
 
-struct Particle{
-    double charge;
-    double mass;
-    double magnetic_vector;
-    glm::vec3 start_coord;
-    glm::vec3 start_velocity;
-
-    double getW();
-    glm::mat2x3 getStartState();
-};
+// struct Particle{
+//     double charge;
+//     double mass;
+//     double magnetic_vector;
+//     glm::vec3 start_coord;
+//     glm::vec3 start_velocity;
+//
+//     double getW();
+//     glm::mat2x3 getStartState();
+// };
 
 using Equation = std::array<double, 6>;
 // {
