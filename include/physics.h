@@ -24,5 +24,5 @@ using Equation = std::array<double, 6>;
 Equation getValues(Equation &eq, double w);
 
 Equation getState_RK4(Equation &eq, float t, double w);
-std::vector<Equation> getStates(int steps, double w, Equation st_state);
+std::vector<Equation> getStates(float time, double w, Equation st_state);
 

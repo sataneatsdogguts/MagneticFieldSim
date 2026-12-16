@@ -14,7 +14,7 @@
 
 int main() {
     std::cout << "hello world!" << '\n';
-    const int turn_count = 10;
+    const float sim_time = 0.001;
 
     //ОКНО И КАМЕРА
     Window window(960, 1200, "title");
@@ -31,7 +31,7 @@ int main() {
 
     SimulationConfig conf;
     std::vector<Equation> states = getStates(
-                    turn_count, 
+                    sim_time, 
                     conf.getW(), 
                     {conf.st_vx, conf.st_vy, conf.st_vz,
                     conf.st_x, conf.st_y, conf.st_z}
@@ -86,7 +86,7 @@ int main() {
             std::cout << "changed" << '\n';
             conf.isRunning = 0;
             states = getStates(
-                    turn_count, 
+                    sim_time, 
                     conf.getW(), 
                     {conf.st_vx, conf.st_vy, conf.st_vz,
                     conf.st_x, conf.st_y, conf.st_z}
