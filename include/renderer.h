@@ -23,5 +23,5 @@ class Renderer{
     Renderer(std::vector<std::array<double, 6>> st, float scale, float width, float radius);
     ~Renderer();
     void UpdateStates(std::vector<std::array<double, 6>> st, float scale);
-    void Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning);
+    void Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning, int states_per_time);
 };

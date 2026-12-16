@@ -43,7 +43,7 @@ void Renderer::UpdateStates(std::vector<std::array<double, 6>> st, float scale){
     trace = genTrace(scale, states);
 }
 
-void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning){
+void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning, int states_per_time){
     axes_program.use();
     axes_program.setUniform("projection", projection);
     axes_program.setUniform("view", view);
@@ -57,6 +57,6 @@ void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRu
     sphere_program.setUniform("model", model);
     sphere.Draw();
     
-    if (current_step < steps_count && isRunning) current_step++;
+    if (current_step < steps_count && isRunning) current_step+=states_per_time;
 }
 

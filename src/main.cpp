@@ -1,4 +1,3 @@
-#include <array>
 #include <glm/ext/matrix_float2x3.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/mat2x3.hpp>
@@ -43,6 +42,7 @@ int main() {
 
     //ЦИКЛ ОТРИСОВКИ
     while (!window.shouldClose()){
+
         //проверка ввода
         if (window.isKeyPressed(Key::W)) camera.setPitch(dTime);
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
@@ -79,7 +79,7 @@ int main() {
 
         window.clear(0.0f, 0.0f, 0.0f);
 
-        renderer.Step(projection, view, conf.space_scale, conf.isRunning);
+        renderer.Step(projection, view, conf.space_scale, conf.isRunning, conf.animSpeed);
         ui.DrawPanel("simulatuin settings", conf, isSet);
 
         if (isSet){

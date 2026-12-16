@@ -17,16 +17,18 @@ struct SimulationConfig {
     bool isProjXY = 0;
     bool isProjXZ = 0;
     bool isProjYZ = 0;
+    int animSpeed = 1;
     // bool showFieldLines = 0;
     
     //масштаб
-    float time_scale = 30.0f;
+    // float time_scale = 30.0f;
     float space_scale = 0.03;
     
     //метод для сброса параметров
     void ResetToDefaults() {
         *this = SimulationConfig{};
     }
+
     void setProjXZ(){
     isProjXZ = 1;
     isProjXY = 0;
@@ -47,6 +49,7 @@ struct SimulationConfig {
     isProjXY = 0;
     isProjXZ = 0;
     }
+
     double getMagneticVector(){
         return magnetic_vector / 1000;
     }

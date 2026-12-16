@@ -2,7 +2,6 @@
 #include "imgui.h"
 #include "physics.h"
 #include "simulationConfig.h"
-#include <iostream>
 
 UI::UI(GLFWwindow * window){
         IMGUI_CHECKVERSION();
@@ -31,7 +30,7 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         ImGui::SliderFloat("vy0", &conf.st_vy, -100000.0f, 100000);
         ImGui::SliderFloat("vz0", &conf.st_vz, -100000.0f, 100000);
         ImGui::Text("simulation");
-        ImGui::SliderFloat("anim. speed", &conf.time_scale, 1, 3);
+        ImGui::SliderInt("anim. speed", &conf.animSpeed, 1, 10);
 
         if (ImGui::Button("accept")) isSet = 1;
         ImGui::SameLine();
