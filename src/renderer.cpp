@@ -57,6 +57,6 @@ void Renderer::Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRu
     sphere_program.setUniform("model", model);
     sphere.Draw();
     
-    if (current_step < steps_count && isRunning) current_step+=states_per_time;
+    if (current_step < steps_count - states_per_time && isRunning) current_step+=states_per_time;
 }
 
