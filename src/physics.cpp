@@ -38,7 +38,7 @@ Equation getValues(Equation &eq, double w){
     };
 }
 std::vector<Equation> getStates(int turn, double w, Equation st_state){
-    double period = 2*Consts::PI / w;
+    double period = (w >= 0) ? 2*Consts::PI/w : -2*Consts::PI/w;
     int steps_per_turn = 200;
     double dt = period/steps_per_turn;
     std::vector<Equation> states;
