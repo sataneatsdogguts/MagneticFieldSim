@@ -20,15 +20,18 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         ImGui::Begin(title.c_str());
         ImGui::SliderFloat("charge", &conf.charge, -5.0f, 5.0f);
         ImGui::SliderFloat("mass", &conf.mass, 1, 5.0f);
-        ImGui::SliderFloat("magnetic", &conf.magnetic_vector, Consts::MAGNETIC_VECTOR/10, 1.0f);
+        ImGui::SliderFloat("magnetic", &conf.magnetic_vector, 0.0f, 1.0f);
+
         ImGui::Text("start coords");
         ImGui::SliderFloat("x0", &conf.st_x, -20.0f, 20.0f);
         ImGui::SliderFloat("y0", &conf.st_y, -20.0f, 20.0f);
         ImGui::SliderFloat("z0", &conf.st_z, -20.0f, 20.0f);
+
         ImGui::Text("start velocity");
-        ImGui::SliderFloat("vx0", &conf.st_vx, -100000.0f, 100000);
-        ImGui::SliderFloat("vy0", &conf.st_vy, -100000.0f, 100000);
-        ImGui::SliderFloat("vz0", &conf.st_vz, -100000.0f, 100000);
+        ImGui::SliderFloat("vx0", &conf.st_vx, -50000.0f, 50000);
+        ImGui::SliderFloat("vy0", &conf.st_vy, -50000.0f, 50000);
+        ImGui::SliderFloat("vz0", &conf.st_vz, -50000.0f, 50000);
+
         ImGui::Text("simulation");
         ImGui::SliderInt("anim. speed", &conf.animSpeed, 1, 10);
 
@@ -52,6 +55,9 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         if(ImGui::Button("proton")) {conf.TestProton(); isSet = 1;}
         ImGui::SameLine();
         if(ImGui::Button("neutron")) {conf.TestNeutron(); isSet = 1;}
+        ImGui::SameLine();
+        if(ImGui::Button("zero velocity")) {conf.TestNullVelocity(); isSet = 1;}
+        if(ImGui::Button("negativ charge")) {conf.TestNegativCharge(); isSet = 1;}
         ImGui::SameLine();
         if(ImGui::Button("zero magnetic vector")) {conf.TestNullMagneticVector(); isSet = 1;}
 

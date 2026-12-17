@@ -8,7 +8,7 @@ struct SimulationConfig {
     float st_x = 0.0f; //м
     float st_y = 0.0f;
     float st_z = 0.0f;
-    float st_vx = 100000.0f; // м/с
+    float st_vx = 50000.0f; // м/с
     float st_vy = 0.0f;
     float st_vz = 50000.0f;
 
@@ -22,7 +22,7 @@ struct SimulationConfig {
     
     //масштаб
     // float time_scale = 30.0f;
-    float space_scale = 0.05;
+    float space_scale = 0.5;
     
     //метод для сброса параметров
     void resetToDefaults() {
@@ -32,7 +32,7 @@ struct SimulationConfig {
         st_x = 0.0f; 
         st_y = 0.0f;
         st_z = 0.0f;
-        st_vx = 100000.0f; 
+        st_vx = 50000.0f; 
         st_vy = 0.0f;
         st_vz = 50000.0f;
     }
@@ -74,7 +74,7 @@ struct SimulationConfig {
     void TestProton(){
         charge = 1; 
         mass = 1.0073f; 
-        magnetic_vector = 0.1f; 
+        magnetic_vector = 0.5f; 
         st_x = 0.0f; 
         st_y = 0.0f;
         st_z = 0.0f;
@@ -85,7 +85,18 @@ struct SimulationConfig {
     void TestNeutron(){
         charge = 0; 
         mass = 1.0073f; 
-        magnetic_vector = 0.1f; 
+        magnetic_vector = 0.5f; 
+        st_x = 0.0f; 
+        st_y = 0.0f;
+        st_z = 0.0f;
+        st_vx = 10000.0f; 
+        st_vy = 0.0f;
+        st_vz = 50000.0f;
+    }
+    void TestNegativCharge(){
+        charge = -3; 
+        mass = 4.0f; 
+        magnetic_vector = 0.5f; 
         st_x = 0.0f; 
         st_y = 0.0f;
         st_z = 0.0f;
@@ -103,6 +114,17 @@ struct SimulationConfig {
         st_vx = 10000.0f; 
         st_vy = 0.0f;
         st_vz = 50000.0f;
+    }
+    void TestNullVelocity(){
+        charge = 1; 
+        mass = 1.0073f; 
+        magnetic_vector = 0.5f; 
+        st_x = 0.0f; 
+        st_y = 0.0f;
+        st_z = 0.0f;
+        st_vx = 0.0f; 
+        st_vy = 0.0f;
+        st_vz = 0.0f;
     }
 };
 
