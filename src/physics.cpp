@@ -1,5 +1,8 @@
 #include "physics.h"
 
+#include <cmath>
+#include <iostream>
+
 Equation getValues(
     const Equation& eq,
     double q_m,
@@ -13,19 +16,20 @@ Equation getValues(
         by = magnetic.y;
         bz = magnetic.z;
         return {
-            q_m * (eq[1] * bz - eq[2] * by), // vx' = q/m*(By*vz - Bz*vy)
-            q_m * (eq[2] * bx - eq[0] * bz), // vy' = q/m*(Bz*vx - Bx*vy) 
-            q_m * (eq[0] * by - eq[1] * bx), // vz' = q/m*(Bx*vy - By*vx)
+            q_m * (by*eq[2] - bz*eq[1]), // vx' = q/m*(By*vz - Bz*vy)
+            q_m * (bz*eq[0] - bx*eq[2]), // vy' = q/m*(Bz*vx - Bx*vz) 
+            q_m * (bx*eq[1] - by*eq[0]), // vz' = q/m*(Bx*vy - By*vx)
             eq[0], // x' = vx
             eq[1], // y' = vy
             eq[2]  // z' = vz
         };
     }
-    // Гиперболическое поле B = (gradient * y, gradient * x, 0)
+    // гиперболическое поле B = (gradient * y, gradient * x, 0)
+    std::cout << std::sqrt(pow(eq[0], 2)+pow(eq[1], 2) + pow(eq[2], 2)) << '\n';
     return {
-        -q_m * gradient * eq[2] * eq[3],
-        q_m * gradient * eq[2] * eq[4],
-        q_m * gradient * (eq[3] * eq[1] - eq[4] * eq[0]),
+        -q_m * gradient * eq[2] * eq[3], //-q/m * g * vz * x
+        q_m * gradient * eq[2] * eq[4], // q/m * g * vz * y
+        q_m * gradient * (eq[3] * eq[0] - eq[4] * eq[1]), // q/m * g * (x*vy - y*vx)
         eq[0],
         eq[1],
         eq[2]

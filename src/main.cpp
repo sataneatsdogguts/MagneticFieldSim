@@ -59,6 +59,7 @@ int main() {
         if (window.isKeyPressed(Key::esc)) break;
         window.pollEvents();
 
+
         float timeValue = window.getTime();
         dTime = timeValue - lastTimeValue;
         lastTimeValue = timeValue;
