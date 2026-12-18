@@ -20,7 +20,6 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         ImGui::Begin(title.c_str());
         ImGui::SliderFloat("charge", &conf.charge, -5.0f, 5.0f);
         ImGui::SliderFloat("mass", &conf.mass, 1, 5.0f);
-        ImGui::SliderFloat("magnetic", &conf.magnetic_vector, 0.0f, 1.0f);
 
         ImGui::Text("start coords");
         ImGui::SliderFloat("x0", &conf.st_x, -20.0f, 20.0f);
@@ -31,6 +30,24 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         ImGui::SliderFloat("vx0", &conf.st_vx, -50000.0f, 50000);
         ImGui::SliderFloat("vy0", &conf.st_vy, -50000.0f, 50000);
         ImGui::SliderFloat("vz0", &conf.st_vz, -50000.0f, 50000);
+
+        ImGui::Text("magnetic field");
+        if (conf.magnetic_field_type == MagneticFieldType::Const){
+            if (ImGui::Button("hyperbolic magnetic field")) {
+                conf.magnetic_field_type = MagneticFieldType::Hyperbolic;
+                isSet = 1;
+            };
+            ImGui::SliderFloat("mgX", &conf.magnetic_x, -3.0f, 3.0f);
+            ImGui::SliderFloat("mgY", &conf.magnetic_y, -3.0f, 3.0f);
+            ImGui::SliderFloat("mgZ", &conf.magnetic_z, -3.0f, 3.0f);
+        }
+        else{
+            if (ImGui::Button("constant magnetic field")) {
+                conf.magnetic_field_type = MagneticFieldType::Const;
+                isSet = 1;
+            };
+            ImGui::SliderFloat("magnetic gradient", &conf.magnetic_gradient, -1.0f, 1.0f);
+        }
 
         ImGui::Text("simulation");
         ImGui::SliderInt("anim. speed", &conf.animSpeed, 1, 10);
@@ -60,8 +77,7 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         if(ImGui::Button("negativ charge")) {conf.TestNegativCharge(); isSet = 1;}
         ImGui::SameLine();
         if(ImGui::Button("zero magnetic vector")) {conf.TestNullMagneticVector(); isSet = 1;}
-
-}
+    }
 void UI::EndPanel(){
         ImGui::End();
         ImGui::Render();
