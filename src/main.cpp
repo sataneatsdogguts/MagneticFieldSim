@@ -14,14 +14,14 @@
 
 int main() {
     std::cout << "hello world!" << '\n';
-    const float sim_time = 0.001;
+    float sim_time = 0.002;  //мкс
 
     //ОКНО И КАМЕРА
     Window window(960, 1200, "title");
 
     glm::mat4 view;
     glm::mat4 projection;
-    float distance = 3.0f;
+    float distance = 2.0f;
     Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 
     float lastTimeValue = 0;
@@ -36,7 +36,7 @@ int main() {
                     {conf.st_vx, conf.st_vy, conf.st_vz,
                     conf.st_x, conf.st_y, conf.st_z}
             );
-    Renderer renderer(states, conf.space_scale, 1.0f, 0.02f);
+    Renderer renderer(states, conf.space_scale, 1.0f, 0.01f);
     UI ui(window.getHandle());
     bool isSet = 0;
 

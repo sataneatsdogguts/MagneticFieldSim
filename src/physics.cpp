@@ -42,8 +42,8 @@ std::vector<Equation> getStates(float time, double w, Equation st_state){
     //количество оборотов
     int turn_count = time * std::abs(w) / (2 * Consts::PI);
     std::cout << turn_count << '\n';
-    int steps_per_turn = 300;
-    int steps_count = std::max(steps_per_turn, steps_per_turn*turn_count);
+    int steps_per_turn = 600;
+    int steps_count = std::max(steps_per_turn*10, steps_per_turn*turn_count);
     std::cout << steps_count << '\n';
     double dt = time / steps_count;
     std::vector<Equation> states;

@@ -22,7 +22,7 @@ struct SimulationConfig {
     
     //масштаб
     // float time_scale = 30.0f;
-    float space_scale = 0.5;
+    float space_scale = 0.05;
     
     //метод для сброса параметров
     void resetToDefaults() {
@@ -80,7 +80,7 @@ struct SimulationConfig {
         st_z = 0.0f;
         st_vx = 10000.0f; 
         st_vy = 0.0f;
-        st_vz = 50000.0f;
+        st_vz = 17000.0f;
     }
     void TestNeutron(){
         charge = 0; 
@@ -89,9 +89,9 @@ struct SimulationConfig {
         st_x = 0.0f; 
         st_y = 0.0f;
         st_z = 0.0f;
-        st_vx = 10000.0f; 
+        st_vx = 25000.0f; 
         st_vy = 0.0f;
-        st_vz = 50000.0f;
+        st_vz = 25000.0f;
     }
     void TestNegativCharge(){
         charge = -3; 
@@ -100,9 +100,9 @@ struct SimulationConfig {
         st_x = 0.0f; 
         st_y = 0.0f;
         st_z = 0.0f;
-        st_vx = 10000.0f; 
+        st_vx = 25000.0f; 
         st_vy = 0.0f;
-        st_vz = 50000.0f;
+        st_vz = 25000.0f;
     }
     void TestNullMagneticVector(){
         charge = 3; 
@@ -111,9 +111,9 @@ struct SimulationConfig {
         st_x = 0.0f; 
         st_y = 0.0f;
         st_z = 0.0f;
-        st_vx = 10000.0f; 
+        st_vx = 25000.0f; 
         st_vy = 0.0f;
-        st_vz = 50000.0f;
+        st_vz = 25000.0f;
     }
     void TestNullVelocity(){
         charge = 1; 
