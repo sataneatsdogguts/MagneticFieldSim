@@ -32,9 +32,12 @@ int main() {
     SimulationConfig conf;
     std::vector<Equation> states = getStates(
                     sim_time, 
-                    conf.getW(), 
+                    conf.getCharge()/conf.getMass(),
+                    conf.getMgGradient(),
                     {conf.st_vx, conf.st_vy, conf.st_vz,
-                    conf.st_x, conf.st_y, conf.st_z}
+                    conf.st_x, conf.st_y, conf.st_z},
+                    glm::vec3(conf.getMgX(), conf.getMgY(), conf.getMgZ()),
+                    conf.magnetic_field_type
             );
     Renderer renderer(states, conf.space_scale, 1.0f, 0.01f);
     UI ui(window.getHandle());
@@ -80,18 +83,20 @@ int main() {
         window.clear(0.0f, 0.0f, 0.0f);
 
         renderer.Step(projection, view, conf.space_scale, conf.isRunning, conf.animSpeed);
-        ui.DrawPanel("simulatuin settings", conf, isSet);
+        ui.DrawPanel("simulation settings", conf, isSet);
 
         if (isSet){
             std::cout << "changed" << '\n';
             conf.isRunning = 0;
             states = getStates(
                     sim_time, 
-                    conf.getW(), 
+                    conf.getCharge()/conf.getMass(),
+                    conf.getMgGradient(),
                     {conf.st_vx, conf.st_vy, conf.st_vz,
-                    conf.st_x, conf.st_y, conf.st_z}
+                    conf.st_x, conf.st_y, conf.st_z},
+                    glm::vec3(conf.getMgX(), conf.getMgY(), conf.getMgZ()),
+                    conf.magnetic_field_type
             );
-
                     renderer.UpdateStates(states, conf.space_scale);
             isSet = 0;
         }
