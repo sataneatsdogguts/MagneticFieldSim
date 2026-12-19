@@ -4,9 +4,10 @@
 
 class Axes3D{
     float len;
-    GLuint vao, vbo;
+    GLuint line_vao, line_vbo;
+    GLuint arrow_vao, arrow_vbo;
     public:
-    Axes3D() {vao = 0; vbo = 0; len = 0;}
+    Axes3D() {line_vao = 0; line_vbo = 0; arrow_vao=0; arrow_vbo=0; len = 0;}
     Axes3D(float l);
     ~Axes3D();
     void Draw(int width);

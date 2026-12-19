@@ -1,25 +1,49 @@
 #include "shapes.h"
 #include "physics.h"
-#include <cstddef>
 #include <cmath>
 #include <vector>
 
 Axes3D::Axes3D(float l){
     len = l;
     float points[]{
-        //coords       //color
-        len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 
-        -len, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-        0.0f, len, 0.0f,  0.0f, 1.0f, 0.0f,
-        0.0f, -len, 0.0f, 0.0f, 1.0f, 0.0f,
-        0.0f, 0.0f, len, 0.0f, 0.0f, 1.0f, 
-        0.0f, 0.0f, -len, 0.0f, 0.0f, 1.0f,
+        //coords            //color
+        len, 0.0f, 0.0f,    1.0f, 0.0f, 0.0f, //x
+        -len, 0.0f, 0.0f,   1.0f, 0.0f, 0.0f,
+        0.0f, len, 0.0f,    0.0f, 1.0f, 0.0f, //y
+        0.0f, -len, 0.0f,   0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, len,    0.0f, 0.0f, 1.0f, //z
+        0.0f, 0.0f, -len,   0.0f, 0.0f, 1.0f,
     };
-    glGenVertexArrays(1, &vao);
-    glGenBuffers(1, &vbo);
-    glBindVertexArray(vao);
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glGenVertexArrays(1, &line_vao);
+    glGenBuffers(1, &line_vbo);
+    glBindVertexArray(line_vao);
+    glBindBuffer(GL_ARRAY_BUFFER, line_vbo);
     glBufferData(GL_ARRAY_BUFFER, sizeof(points), points,   GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
+    glEnableVertexAttribArray(1);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindVertexArray(0);
+
+    float arrow_len = 0.05*len;
+    float vertices[]{
+        //coords                              //colors
+        len, 0.0f, 0.0f,                     1.0f, 0.0f, 0.0f, //x arrow
+        len - arrow_len, arrow_len/2, 0.0f,  1.0f, 0.0f, 0.0f,
+        len - arrow_len, -arrow_len/2, 0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, len, 0.0f,                     0.0f, 1.0f, 0.0f, //y arrow
+        -arrow_len/2, len - arrow_len, 0.0f, 0.0f, 1.0f, 0.0f,
+        arrow_len/2, len -arrow_len, 0.0f,   0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, len,                     0.0f, 0.0f, 1.0f, //z arrow
+        arrow_len/2, 0.0f, len - arrow_len,  0.0f, 0.0f, 1.0f,
+        -arrow_len/2, 0.0f, len - arrow_len, 0.0f, 0.0f, 1.0f,
+    };
+    glGenVertexArrays(1, &arrow_vao);
+    glGenBuffers(1, &arrow_vbo);
+    glBindVertexArray(arrow_vao);
+    glBindBuffer(GL_ARRAY_BUFFER, arrow_vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices,   GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), NULL);
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6*sizeof(float), (void*)(3*sizeof(float)));
@@ -28,18 +52,22 @@ Axes3D::Axes3D(float l){
     glBindVertexArray(0);
 }
 void Axes3D::Draw(int width){
-    glBindVertexArray(vao);
+    glBindVertexArray(line_vao);
     glLineWidth(width); 
     glDrawArrays(GL_LINES, 0, 6);
+    glBindVertexArray(arrow_vao);
+    glDrawArrays(GL_TRIANGLES, 0, 9);
     glBindVertexArray(0);
 }
 
 Axes3D::~Axes3D(){
-    glDeleteVertexArrays(1, &vao);
-    glDeleteBuffers(1, &vbo);
-    vao = 0;
-    vbo = 0;
+    glDeleteVertexArrays(1, &line_vao);
+    glDeleteBuffers(1, &line_vbo);
+    line_vao = 0;
+    line_vbo = 0;
 }
+
+
 
 Sphere::Sphere(int s, int r, float radius){
     sectors = s;
@@ -107,6 +135,8 @@ Sphere::~Sphere(){
     vbo = 0;
     ebo = 0;
 }
+
+
 
 Trace::Trace(std::vector<float> *points, float r, float g, float b){
     std::vector<float> points_with_color(points->size()*2);
