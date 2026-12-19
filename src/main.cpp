@@ -15,14 +15,11 @@ int main() {
     float sim_time = 0.002;  //мкс
 
     //ОКНО И КАМЕРА
-    Window window(960, 1200, "title");
+    Window window(960, 1200, "MagneticFieldParticleSimulation");
 
     glm::mat4 view;
     glm::mat4 projection;
-    float distance = 2.0f;
-    Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
-
-
+    Camera camera(15, 45, 2.0f, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 
     SimulationConfig conf;
     std::vector<Equation> states = getStates(
@@ -56,8 +53,8 @@ int main() {
         if (window.isKeyPressed(Key::V)) conf.setAllProj();
         if (window.isKeyPressed(Key::esc)) break;
         window.pollEvents();
-
-        
+       
+        //смена проекций
         if (conf.isProjXY){
             view = camera.getViewXY();
             projection = camera.getOrtho(window.getAspectRatio());
@@ -75,12 +72,14 @@ int main() {
             projection = camera.getProjection(window.getAspectRatio());
         }
 
-        window.clear(0.0f, 0.0f, 0.0f);
-
+        window.clear(0.0f, 0.0f, 0.0f); //чистка текущего кадра
+        
+        //отрисовка нового состояния анимации
         renderer.Step(projection, view, conf.space_scale, conf.isRunning, conf.animSpeed);
+        //отрисовка интерфейса
         ui.DrawPanel("simulation settings", conf, isSet);
 
-        if (isSet){
+        if (isSet){ //создания новых обьектов при смене входных данных
             std::cout << "changed" << '\n';
             conf.isRunning = 0;
             states = getStates(
@@ -97,8 +96,7 @@ int main() {
         }
 
         ui.EndPanel();
-        window.swapBuffers();
-        
+        window.swapBuffers(); //смена кадров
     }
     return 0;
 }

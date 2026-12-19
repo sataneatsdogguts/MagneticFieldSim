@@ -19,6 +19,7 @@ void Window::window_resize_callback(GLFWwindow * window, int width, int height){
 
 Window::Window(float width, float height,  const std::string title){
     glfwSetErrorCallback(error_callback);
+    //GLWF инициализация
     if (!glfwInit()) throw std::runtime_error("failed to initialize GLFW");
 
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -31,17 +32,23 @@ Window::Window(float width, float height,  const std::string title){
         glfwTerminate();
         throw std::runtime_error("failed to create window");
     }
-
+    
+     //создание контекста (привязка вывода opengl к текущему окну)
     glfwMakeContextCurrent(handle);
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         throw std::runtime_error("failed to initialize GLAD");
     }
+
+    //привязка указателя на класс window к текущему окну
     glfwSetWindowUserPointer(handle, this);
 
+    //коллбэки
     glfwSetWindowCloseCallback(handle, window_close_callback);
     glfwSetFramebufferSizeCallback(handle, window_resize_callback);
     
     setSize(width, height);
+
+    //проверка глубины, чтобы более близкие к камере обьекты рисовались выше других
     glEnable(GL_DEPTH_TEST);
 }
 

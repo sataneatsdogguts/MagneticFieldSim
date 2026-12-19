@@ -1,5 +1,6 @@
 #include "physics.h"
 
+#include <ostream>
 #include <cmath>
 
 Equation getValues(

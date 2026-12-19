@@ -1,5 +1,4 @@
 #include "renderer.h"
-#include "shapes.h"
 
 #include <array>
 #include <glm/ext/matrix_transform.hpp>
