@@ -12,16 +12,6 @@ class Axes3D{
     void Draw(int width);
 };
 
-class Rect{
-    float side;
-    GLuint vao, vbo, ebo;
-
-    public:
-    Rect(float s, float r, float g, float b);
-    ~Rect();
-    void Draw();
-};
-
 class Sphere{
     int sectors;
     int rings;

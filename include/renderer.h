@@ -9,8 +9,8 @@
 class Renderer{
     std::vector<std::array<double, 6>> states;
 
-    int steps_count;
-    int current_step;
+    int steps_count; //количество шагов с состояниями частицы
+    int current_step; //текущий шаг симуляции для прорисовки определенной длины следа
 
     Trace *trace;
     Sphere sphere;
@@ -23,5 +23,5 @@ class Renderer{
     Renderer(std::vector<std::array<double, 6>> st, float scale, float width, float radius);
     ~Renderer();
     void UpdateStates(std::vector<std::array<double, 6>> st, float scale);
-    void Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning, int states_per_time);
+    void Step(glm::mat4 projection, glm::mat4 view, float scale, bool isRunning, int states_per_time); //сле. шаг симуляции
 };

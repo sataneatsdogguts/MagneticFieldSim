@@ -1,7 +1,6 @@
 #include "physics.h"
 
 #include <cmath>
-#include <iostream>
 
 Equation getValues(
     const Equation& eq,
@@ -25,7 +24,6 @@ Equation getValues(
         };
     }
     // гиперболическое поле B = (gradient * y, gradient * x, 0)
-    std::cout << std::sqrt(pow(eq[0], 2)+pow(eq[1], 2) + pow(eq[2], 2)) << '\n';
     return {
         -q_m * gradient * eq[2] * eq[3], //-q/m * g * vz * x
         q_m * gradient * eq[2] * eq[4], // q/m * g * vz * y
