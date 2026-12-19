@@ -18,4 +18,5 @@ class Camera{
     glm::mat4 getViewYZ();
     void setPitch(float deltaTime);
     void setYaw(float deltaTime);
+    void setDistansce(int d);
 };

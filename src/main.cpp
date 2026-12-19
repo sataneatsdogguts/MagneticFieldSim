@@ -51,6 +51,8 @@ int main() {
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
         if (window.isKeyPressed(Key::A)) camera.setYaw(dTime);
         if (window.isKeyPressed(Key::D)) camera.setYaw(-dTime);
+        if (window.isKeyPressed(Key::UP)) camera.setDistansce(1);
+        if (window.isKeyPressed(Key::DOWN)) camera.setDistansce(-1);
         if (window.isKeyPressed(Key::space)) conf.isRunning = !conf.isRunning;
         if (window.isKeyPressed(Key::Z)) conf.setProjXY();
         if (window.isKeyPressed(Key::Y)) conf.setProjXZ();

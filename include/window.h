@@ -12,6 +12,8 @@ enum class Key {
     Y = GLFW_KEY_Y,
     Z = GLFW_KEY_Z,
     V = GLFW_KEY_V,
+    UP = GLFW_KEY_MINUS,
+    DOWN = GLFW_KEY_EQUAL
 };
 
 class Window{
