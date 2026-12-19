@@ -1,7 +1,7 @@
 #include "physics.h"
 
+#include <fstream>
 #include <cmath>
-#include <iostream>
 
 Equation getValues(
     const Equation& eq,
@@ -25,7 +25,6 @@ Equation getValues(
         };
     }
     // гиперболическое поле B = (gradient * y, gradient * x, 0)
-    std::cout << std::sqrt(pow(eq[0], 2)+pow(eq[1], 2) + pow(eq[2], 2)) << '\n';
     return {
         -q_m * gradient * eq[2] * eq[3], //-q/m * g * vz * x
         q_m * gradient * eq[2] * eq[4], // q/m * g * vz * y
@@ -34,6 +33,23 @@ Equation getValues(
         eq[1],
         eq[2]
     };
+}
+//шапка файла
+void print_title(std::ofstream &out){
+    out << "t |v| x y z \n"; 
+}
+//вывод значений в файл
+void print_to_file(float t, Equation &eq, std::ofstream &out){
+    double vx = eq[0];
+    double vy = eq[1];
+    double vz = eq[2];
+    double x = eq[3];
+    double y = eq[4];
+    double z = eq[5];
+    double v = std::sqrt(pow(vx, 2)+pow(vy, 2)+pow(vz, 2)); // |v| = sqrt(vx^2 + vy^2 + vz^2)
+    
+    out << t << ' ' << v << ' ' << x << ' ' << y << ' ' << z;
+    out << '\n';
 }
     
 Equation getState_RK4(
@@ -44,7 +60,7 @@ Equation getState_RK4(
     glm::vec3 magnetic,
     MagneticFieldType type
 ){
-    int N = 6;
+    int N = 6; //кол-во значений в equation
     //первый шаг
     Equation k1 = getValues(eq, q_m, gradient, magnetic, type);
     Equation temp;
@@ -67,6 +83,7 @@ Equation getState_RK4(
         res[i] = eq[i] + dt / 6.0 *
             (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
     }
+    
     return res;
 }
 
@@ -82,15 +99,17 @@ std::vector<Equation> getStates(
     if (time <= 0.0) return {st_state};
     int steps_per_turn = 600;
     int steps_count;
-    if (type == MagneticFieldType::Const) {
-        //  количество оборотов для однородного поля можно
+    if (type == MagneticFieldType::Const) {  //  количество оборотов для однородного поля
         double w = std::abs(q_m) * sqrt(pow(magnetic[0],2) + pow(magnetic[1],2) + pow(magnetic[2], 2));
         int turn_count = time * w / (2.0 * Consts::PI); //кол-во оборотов
         steps_count = std::max(steps_per_turn * 10, steps_per_turn * turn_count);
     }
     else steps_count = steps_per_turn * 10; // период гиперболического поля
 
-    // std::cout << "Steps: " << steps_count << '\n';
+    std::ofstream out("values.txt"); //открытие или создание файла для записи
+    double t = 0;
+    print_title(out);
+
     double dt = time / steps_count;
     std::vector<Equation> states;
     Equation cur_state = st_state;
@@ -105,6 +124,8 @@ std::vector<Equation> getStates(
             magnetic,
             type
         );
+        print_to_file(t, cur_state, out);
+        t+=dt;
         states.push_back(cur_state);
     }
 

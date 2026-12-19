@@ -25,16 +25,20 @@ glm::mat4 Camera::getProjection(float aspectRatio){
 };
 void Camera::setPitch(float deltaTime){
     float cur_pitch = pitch + rotationSpeed*deltaTime;
-    if (cur_pitch > -89.0 && cur_pitch < 89.0) pitch += rotationSpeed*deltaTime;
+    if (cur_pitch > -89.0 && cur_pitch < 89.0) pitch = cur_pitch;
 }
 void Camera::setYaw(float deltaTime){
     yaw += rotationSpeed*deltaTime;
+}
+void Camera::setDistansce(int sign){
+    int d = distance + 1 * sign;
+    if (d > 0 && d < 10) distance = d;
 }
 glm::mat4 Camera::getOrtho(float aspectRatio){
     float scale = distance * 0.5f;
     return glm::ortho(-scale*aspectRatio, scale*aspectRatio, -scale, scale, -100.0f, 100.0f);
 }
-glm::mat4 Camera::getViewXY(){
+glm::mat4 Camera::getViewXY(){ 
         return glm::lookAt(
                 glm::vec3(0.0f, 0.0f, distance),
                 cameraTarget,

@@ -1,6 +1,4 @@
-#include <glm/ext/matrix_float2x3.hpp>
 #include <glm/ext/vector_float3.hpp>
-#include <glm/mat2x3.hpp>
 #include <iostream>
 #include <glad/glad.h>
 #include <vector>
@@ -17,17 +15,11 @@ int main() {
     float sim_time = 0.002;  //мкс
 
     //ОКНО И КАМЕРА
-    Window window(960, 1200, "title");
+    Window window(960, 1200, "MagneticFieldParticleSimulation");
 
     glm::mat4 view;
     glm::mat4 projection;
-    float distance = 2.0f;
-    Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
-
-    float lastTimeValue = 0;
-    float dTime = 0;
-
-    glEnable(GL_DEPTH_TEST);
+    Camera camera(15, 45, 2.0f, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 
     SimulationConfig conf;
     std::vector<Equation> states = getStates(
@@ -47,10 +39,13 @@ int main() {
     while (!window.shouldClose()){
 
         //проверка ввода
+        float dTime = window.getDeltaTime();
         if (window.isKeyPressed(Key::W)) camera.setPitch(dTime);
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
         if (window.isKeyPressed(Key::A)) camera.setYaw(dTime);
         if (window.isKeyPressed(Key::D)) camera.setYaw(-dTime);
+        if (window.isKeyPressed(Key::UP)) camera.setDistansce(1);
+        if (window.isKeyPressed(Key::DOWN)) camera.setDistansce(-1);
         if (window.isKeyPressed(Key::space)) conf.isRunning = !conf.isRunning;
         if (window.isKeyPressed(Key::Z)) conf.setProjXY();
         if (window.isKeyPressed(Key::Y)) conf.setProjXZ();
@@ -58,12 +53,8 @@ int main() {
         if (window.isKeyPressed(Key::V)) conf.setAllProj();
         if (window.isKeyPressed(Key::esc)) break;
         window.pollEvents();
-
-
-        float timeValue = window.getTime();
-        dTime = timeValue - lastTimeValue;
-        lastTimeValue = timeValue;
-        
+       
+        //смена проекций
         if (conf.isProjXY){
             view = camera.getViewXY();
             projection = camera.getOrtho(window.getAspectRatio());
@@ -81,12 +72,14 @@ int main() {
             projection = camera.getProjection(window.getAspectRatio());
         }
 
-        window.clear(0.0f, 0.0f, 0.0f);
-
+        window.clear(0.0f, 0.0f, 0.0f); //чистка текущего кадра
+        
+        //отрисовка нового состояния анимации
         renderer.Step(projection, view, conf.space_scale, conf.isRunning, conf.animSpeed);
+        //отрисовка интерфейса
         ui.DrawPanel("simulation settings", conf, isSet);
 
-        if (isSet){
+        if (isSet){ //создания новых обьектов при смене входных данных
             std::cout << "changed" << '\n';
             conf.isRunning = 0;
             states = getStates(
@@ -103,8 +96,7 @@ int main() {
         }
 
         ui.EndPanel();
-        window.swapBuffers();
-        
+        window.swapBuffers(); //смена кадров
     }
     return 0;
 }

@@ -12,6 +12,8 @@ enum class Key {
     Y = GLFW_KEY_Y,
     Z = GLFW_KEY_Z,
     V = GLFW_KEY_V,
+    UP = GLFW_KEY_MINUS,
+    DOWN = GLFW_KEY_EQUAL
 };
 
 class Window{
@@ -19,6 +21,7 @@ class Window{
     float width;
     float height;
     float aspectRatio;
+    float lastTimeValue;
 
     static void error_callback(int error_code, const char* description);
     static void window_close_callback(GLFWwindow * window);
@@ -36,6 +39,7 @@ public:
     float getTime();
     float getWidth(){return width;}
     float getHeight(){return height;}
+    float getDeltaTime();
     bool shouldClose() {return glfwWindowShouldClose(handle);}
     bool isKeyPressed(Key key) {return glfwGetKey(handle, static_cast<int>(key)) == GLFW_PRESS;}
 };
