@@ -42,6 +42,7 @@ Window::Window(float width, float height,  const std::string title){
     glfwSetFramebufferSizeCallback(handle, window_resize_callback);
     
     setSize(width, height);
+    glEnable(GL_DEPTH_TEST);
 }
 
 Window::~Window(){
@@ -62,6 +63,12 @@ float Window::getAspectRatio(){
 }
 float Window::getTime(){
     return glfwGetTime();
+}
+float Window::getDeltaTime(){
+    float timeValue = getTime();
+    float dTime = timeValue - lastTimeValue;
+    lastTimeValue = timeValue;
+    return dTime;
 }
 void Window::pollEvents(){
     glfwPollEvents();

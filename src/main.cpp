@@ -1,6 +1,4 @@
-#include <glm/ext/matrix_float2x3.hpp>
 #include <glm/ext/vector_float3.hpp>
-#include <glm/mat2x3.hpp>
 #include <iostream>
 #include <glad/glad.h>
 #include <vector>
@@ -24,10 +22,7 @@ int main() {
     float distance = 2.0f;
     Camera camera(15, 45, distance, 60.0f, glm::vec3(0.0f,0.0f,0.0f), window.getAspectRatio());
 
-    float lastTimeValue = 0;
-    float dTime = 0;
 
-    glEnable(GL_DEPTH_TEST);
 
     SimulationConfig conf;
     std::vector<Equation> states = getStates(
@@ -47,6 +42,7 @@ int main() {
     while (!window.shouldClose()){
 
         //проверка ввода
+        float dTime = window.getDeltaTime();
         if (window.isKeyPressed(Key::W)) camera.setPitch(dTime);
         if (window.isKeyPressed(Key::S)) camera.setPitch(-dTime);
         if (window.isKeyPressed(Key::A)) camera.setYaw(dTime);
@@ -61,10 +57,6 @@ int main() {
         if (window.isKeyPressed(Key::esc)) break;
         window.pollEvents();
 
-
-        float timeValue = window.getTime();
-        dTime = timeValue - lastTimeValue;
-        lastTimeValue = timeValue;
         
         if (conf.isProjXY){
             view = camera.getViewXY();
