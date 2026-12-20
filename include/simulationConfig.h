@@ -67,18 +67,13 @@ struct SimulationConfig {
     isProjXZ = 0;
     }
 
-    // double getMagneticVector(){
-    //     return  / 1000;
-    // }
+    //Преобразование параметров в СИ
     double getCharge(){
         return charge*1.602e-19;
     }
     double getMass(){
         return mass*1.6605e-27;
     }
-    // float getW(){
-    //     return this->getCharge() / this->getMass();
-    // }
     double getMgX(){
         return magnetic_x / 1000;
     }
@@ -92,47 +87,28 @@ struct SimulationConfig {
         return magnetic_gradient / 1000;
     }
 
+    //ТЕСТЫ
     void TestProton(){
         charge = 1; 
         mass = 1.0073f; 
         magnetic_x = 0.5f; 
-        magnetic_y = 0.0f; 
+        magnetic_y = 0.5f; 
         magnetic_z = 0.0f; 
         magnetic_gradient = 0.5f;
         st_x = 0.0f; 
         st_y = 0.0f;
         st_z = 0.0f;
-        st_vx = 10000.0f; 
+        st_vx = 25000.0f; 
         st_vy = 0.0f;
-        st_vz = 17000.0f;
+        st_vz = 25000.0f;
     }
     void TestNeutron(){
+        TestProton();
         charge = 0; 
-        mass = 1.0073f; 
-        magnetic_x = 0.5f; 
-        magnetic_y = 0.0f; 
-        magnetic_z = 0.0f; 
-        magnetic_gradient = 0.5f;
-        st_x = 0.0f; 
-        st_y = 0.0f;
-        st_z = 0.0f;
-        st_vx = 25000.0f; 
-        st_vy = 0.0f;
-        st_vz = 25000.0f;
     }
     void TestNegativCharge(){
-        charge = -3; 
-        mass = 4.0f; 
-        magnetic_x = 0.5f; 
-        magnetic_y = 0.0f; 
-        magnetic_z = 0.0f; 
-        magnetic_gradient = 0.5f;
-        st_x = 0.0f; 
-        st_y = 0.0f;
-        st_z = 0.0f;
-        st_vx = 25000.0f; 
-        st_vy = 0.0f;
-        st_vz = 25000.0f;
+        TestProton();
+        charge = -1;
     }
     void TestNullMagneticVector(){
         charge = 3; 
@@ -149,18 +125,53 @@ struct SimulationConfig {
         st_vz = 25000.0f;
     }
     void TestNullVelocity(){
-        charge = 1; 
-        mass = 1.0073f; 
-        magnetic_x = 0.5f; 
-        magnetic_y = 0.0f; 
-        magnetic_z = 0.0f; 
-        magnetic_gradient = 0.5f;
-        st_x = 0.0f; 
-        st_y = 0.0f;
-        st_z = 0.0f;
+        TestProton();
         st_vx = 0.0f; 
         st_vy = 0.0f;
         st_vz = 0.0f;
+    }
+    void TestCircularMotion(){  //скорость перпендикулярна магнитному полю
+        TestProton();
+        magnetic_field_type = MagneticFieldType::Const;
+        st_vx = 0.0f;
+        st_vy = 0.0f;
+        st_vz = 25000.0f;
+    }
+    void TestParallelMotion(){ // ccорость параллельна магнитному полю
+        TestProton();
+        magnetic_field_type = MagneticFieldType::Const;
+        magnetic_y = 0.0f;
+        st_vx = 25000.0f;
+        st_vy = 0.0f;
+        st_vz = 0.0f;
+    }
+    void TestHyperbolic(){
+        TestProton();
+        magnetic_field_type = MagneticFieldType::Hyperbolic;
+        magnetic_gradient = 0.1f;
+        st_x = 2.0f;
+        st_y = 1.0f;
+        st_z = 0.0f;
+        st_vx = 10000.0f;
+        st_vy = 5000.0f;
+        st_vz = 17000.0f;
+    }
+    void TestHyperbolicAxisMotion(){//движение вдоль нулевой линии магнитного поля oZ
+        TestProton();
+        magnetic_field_type = MagneticFieldType::Hyperbolic;
+        st_vx = 0.0f; 
+        st_vy = 0.0f;
+        st_vz = 25000.0f;
+    }
+    void TestHyperbolicFieldLineMotion(){ //движение со сокростью параллельной магнитному полю
+         TestHyperbolicAxisMotion();
+        st_vx = 25000.0f; 
+        st_vy = 25000.0f;
+        st_vz = 0.0f;
+    }
+    void TestHyperbolicMultiLoopMotion(){ //многолепестковая траектория
+        TestNegativCharge();
+        magnetic_field_type = MagneticFieldType::Hyperbolic;
     }
 };
 
