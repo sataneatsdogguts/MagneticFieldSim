@@ -92,7 +92,7 @@ struct SimulationConfig {
         charge = 1; 
         mass = 1.0073f; 
         magnetic_x = 0.5f; 
-        magnetic_y = 0.0f; 
+        magnetic_y = 0.5f; 
         magnetic_z = 0.0f; 
         magnetic_gradient = 0.5f;
         st_x = 0.0f; 
@@ -140,6 +140,7 @@ struct SimulationConfig {
     void TestParallelMotion(){ // ccорость параллельна магнитному полю
         TestProton();
         magnetic_field_type = MagneticFieldType::Const;
+        magnetic_y = 0.0f;
         st_vx = 25000.0f;
         st_vy = 0.0f;
         st_vz = 0.0f;
