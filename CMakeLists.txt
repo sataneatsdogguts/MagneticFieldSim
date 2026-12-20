@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.14)
 
-project(main LANGUAGES CXX C)
+project(MagneticFieldSimulation LANGUAGES CXX C)
 
 find_package(glfw3 3.3 REQUIRED)
 find_package(OpenGL REQUIRED)
@@ -25,16 +25,6 @@ add_executable(${PROJECT_NAME}
     imgui/imgui_widgets.cpp
     imgui/backends/imgui_impl_glfw.cpp
     imgui/backends/imgui_impl_opengl3.cpp
-)
-target_compile_options(${PROJECT_NAME} PRIVATE
-    -Wall
-    -fsanitize=address
-    -g
-)
-target_link_options(${PROJECT_NAME} PRIVATE
-    -Wall
-    -fsanitize=address
-    -g
 )
 target_include_directories(${PROJECT_NAME} PRIVATE
     glad/include
