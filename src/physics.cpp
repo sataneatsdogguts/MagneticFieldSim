@@ -16,9 +16,9 @@ Equation getValues(
         by = magnetic.y;
         bz = magnetic.z;
         return {
-            q_m * (by*eq[2] - bz*eq[1]), // vx' = q/m*(By*vz - Bz*vy)
-            q_m * (bz*eq[0] - bx*eq[2]), // vy' = q/m*(Bz*vx - Bx*vz) 
-            q_m * (bx*eq[1] - by*eq[0]), // vz' = q/m*(Bx*vy - By*vx)
+            q_m * (bz*eq[1] - by*eq[2]), // vx' = q/m*(Bz*vy - By*vz)
+            q_m * (bx*eq[2] - bz*eq[0]), // vy' = q/m*(Bx*vz - Bz*vx) 
+            q_m * (by*eq[0] - bx*eq[1]), // vz' = q/m*(By*vx - Bx*vy)
             eq[0], // x' = vx
             eq[1], // y' = vy
             eq[2]  // z' = vz
