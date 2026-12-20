@@ -12,7 +12,7 @@
 
 int main() {
     std::cout << "hello world!" << '\n';
-    float sim_time = 0.002;  //мкс
+    const float SIMULATION_TIME = 0.002;  //c
 
     //ОКНО И КАМЕРА
     Window window(960, 1200, "MagneticFieldParticleSimulation");
@@ -23,7 +23,7 @@ int main() {
 
     SimulationConfig conf;
     std::vector<Equation> states = getStates(
-                    sim_time, 
+                    SIMULATION_TIME, 
                     conf.getCharge()/conf.getMass(),
                     conf.getMgGradient(),
                     {conf.st_vx, conf.st_vy, conf.st_vz,
@@ -83,7 +83,7 @@ int main() {
             std::cout << "changed" << '\n';
             conf.isRunning = 0;
             states = getStates(
-                    sim_time, 
+                    SIMULATION_TIME, 
                     conf.getCharge()/conf.getMass(),
                     conf.getMgGradient(),
                     {conf.st_vx, conf.st_vy, conf.st_vz,

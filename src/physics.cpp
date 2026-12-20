@@ -28,7 +28,7 @@ Equation getValues(
     return {
         -q_m * gradient * eq[2] * eq[3], //-q/m * g * vz * x
         q_m * gradient * eq[2] * eq[4], // q/m * g * vz * y
-        q_m * gradient * (eq[3] * eq[0] - eq[4] * eq[1]), // q/m * g * (x*vy - y*vx)
+        q_m * gradient * (eq[3] * eq[0] - eq[4] * eq[1]), // q/m * g * (y*vx - x*vy)
         eq[0],
         eq[1],
         eq[2]
@@ -107,7 +107,6 @@ std::vector<Equation> getStates(
     else steps_count = steps_per_turn * 10; // период гиперболического поля
 
     std::ofstream out("values.txt"); //открытие или создание файла для записи
-    double t = 0;
     print_title(out);
 
     double dt = time / steps_count;
@@ -124,8 +123,7 @@ std::vector<Equation> getStates(
             magnetic,
             type
         );
-        print_to_file(t, cur_state, out);
-        t+=dt;
+        print_to_file(dt*i, cur_state, out);
         states.push_back(cur_state);
     }
 
