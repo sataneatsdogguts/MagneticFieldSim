@@ -77,6 +77,18 @@ void UI::DrawPanel(const std::string &title, SimulationConfig &conf, bool &isSet
         if(ImGui::Button("negativ charge")) {conf.TestNegativCharge(); isSet = 1;}
         ImGui::SameLine();
         if(ImGui::Button("zero magnetic vector")) {conf.TestNullMagneticVector(); isSet = 1;}
+        ImGui::Text("const magnetic field");
+        if(ImGui::Button("circular motion")) {conf.TestCircularMotion(); isSet = 1;}
+        ImGui::SameLine();
+        if(ImGui::Button("parallel motion")) {conf.TestParallelMotion(); isSet = 1;}
+        ImGui::Text("hypervbolic magnetic field");
+        if(ImGui::Button("general test")) {conf.TestHyperbolic(); isSet = 1;}
+        ImGui::SameLine();
+        if(ImGui::Button("motion along Z axis")) {conf.TestHyperbolicAxisMotion(); isSet = 1;}
+        if(ImGui::Button("motion along diagonal")) {conf.TestHyperbolicFieldLineMotion(); isSet = 1;}
+        ImGui::SameLine();
+        if(ImGui::Button("multi loop")) {conf.TestHyperbolicMultiLoopMotion(); isSet = 1;}
+
     }
 void UI::EndPanel(){
         ImGui::End();
