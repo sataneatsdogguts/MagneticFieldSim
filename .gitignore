@@ -1,4 +1,12 @@
-build/
+/build/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/compile_commands.json
 imgui.ini
 values.txt
-compile_commands.json
+*.o
+*.obj
+*.exe
+*.dll
+*.so
