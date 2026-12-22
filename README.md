@@ -13,6 +13,10 @@ The project was developed as university semester project. It combines classical 
 - Camera control and interactive visualization.
 - Configurable physical parameters of the simulation.
 
+<img width="625" height="432" alt="image" src="https://github.com/user-attachments/assets/370d96e7-5279-41be-bcde-12d257e6550a" />
+<img width="625" height="432" alt="image" src="https://github.com/user-attachments/assets/d7552008-fcf4-4c35-90f2-dce970f1699d" />
+<img width="625" height="425" alt="image" src="https://github.com/user-attachments/assets/e1fa50bf-6acd-4e46-a401-5996cd332d9b" />
+
 ## Technologies
 
 - **C++** — application logic and physics calculations.
