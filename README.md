@@ -56,7 +56,7 @@ Configure and build:
 
 ```bash
 cmake -S . -B build
-cmake --build build -j$(nproc)
+cmake --build build
 ```
 
 Run:
@@ -82,10 +82,7 @@ vcpkg install glfw3 glm
 Configure the project:
 
 ```powershell
-cmake -S . -B build `
-  -G "Visual Studio 17 2022" `
-  -A x64 `
-  -DCMAKE_TOOLCHAIN_FILE="C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake"
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_TOOLCHAIN_FILE="C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake"
 ```
 
 Build:
