@@ -30,7 +30,7 @@ The project was developed as university semester project. It combines classical 
 
 The project report contains a description of the physical model, mathematical calculations, implementation details, and simulation results.
 
-[Read the project report](docs/report.pdf)
+[Read the project report](report.pdf)
 
 ## Build
 
